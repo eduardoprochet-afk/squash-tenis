@@ -165,6 +165,40 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 .gl small{display:block;color:var(--mut);font-size:12px}
 .bar2{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:4px}
 .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--win),color-mix(in srgb,var(--win) 60%,#fff))}
+#onb{position:fixed;inset:0;z-index:25;display:none;overflow:auto;background:radial-gradient(70% 50% at 15% 10%,light-dark(#8cc8ff,#173e7a),transparent),radial-gradient(60% 45% at 90% 95%,light-dark(#9de8bb,#0f5c3b),transparent),var(--bg1)}
+#onb.on{display:block}
+#onb .in{max-width:460px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column}
+#onb .top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+#onb .back{background:none;padding:0 4px;color:var(--acc);font-size:17px}
+#onb .x{background:var(--soft);width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;font-size:18px}
+#onb h1{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:14px 0 6px}
+#onb .lead2{color:var(--mut);font-size:16px;margin:0 0 20px}
+#onb .logo{width:92px;height:92px;margin:28px auto 8px;filter:drop-shadow(0 14px 26px rgba(10,80,160,.35))}
+#onb .logo svg{width:100%;height:100%}
+#onb .bb{width:100%;min-height:54px;font-size:17px;border-radius:16px}
+#onb .stack{display:grid;gap:10px;margin-top:auto;padding-top:20px}
+#onb .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#onb .pick button{background:var(--glass);border:1px solid var(--stroke);border-radius:20px;padding:14px 6px 10px;display:grid;justify-items:center;gap:8px;min-height:auto;font-size:15px;box-shadow:var(--sh)}
+#onb .pick button[aria-pressed=true]{outline:3px solid var(--acc)}
+#onb .me{display:flex;gap:14px;align-items:center;background:var(--glass);border:1px solid var(--stroke);border-radius:20px;padding:12px 14px;margin-bottom:16px}
+#onb .seg{display:flex;background:var(--soft);padding:3px;border-radius:14px;margin-bottom:14px}
+#onb .seg button{flex:1;background:transparent;min-height:40px;border-radius:11px;color:var(--mut)}
+#onb .seg button[aria-pressed=true]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#onb label.f{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:12px 0 6px}
+#onb .fi{position:relative}
+#onb .fi input{width:100%;min-height:52px;font-size:17px;border-radius:14px;padding:0 48px 0 14px}
+#onb .eye{position:absolute;right:4px;top:4px;background:none;min-height:44px;width:44px;padding:0;font-size:18px}
+#onb .err{color:#e5484d;font-size:14px;margin-top:10px;min-height:20px}
+#onb .hint{font-size:13px;color:var(--mut);margin-top:8px}
+#onb .steps{display:grid;gap:12px;margin:6px 0 0}
+#onb .stp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--glass);border:1px solid var(--stroke);border-radius:18px;padding:12px}
+#onb .stp i{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--acc)}
+#onb .stp b{display:block}
+#onb .stp span{font-size:13px;color:var(--mut)}
+#onb .ok{font-size:64px;text-align:center;margin:40px 0 0}
+#onb .tabs2{display:flex;gap:6px;margin:4px 0 12px}
+#onb .tabs2 button{flex:1;background:var(--soft);min-height:40px;border-radius:12px;font-size:15px;color:var(--mut)}
+#onb .tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg1)}
 </style>
 </head><body>
 <div id="splash" aria-hidden="true"><div class="sl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="spS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#spA)"/><g transform="translate(6 10) scale(.9)"><g transform="translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="spt"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs><g clip-path="url(#spt)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g><g transform="translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="sps"><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs><g clip-path="url(#sps)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g></g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#spS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg></div><b>Squash &amp; Tênis</b><span>Torneios · X1 · Ranking</span><i></i></div>
@@ -172,6 +206,7 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 <header><div class="hw"><div id="art" aria-hidden="true"></div><div style="min-width:0"><h1 id="ttl">Squash</h1><p id="stl"></p></div><button id="inst" class="hb" style="display:none">Instalar</button><button id="bell" class="hb" aria-label="Avisos" style="position:relative;padding:0 11px">🔔<i id="bdg" style="display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ff9f0a;color:#fff;font:700 11px/18px -apple-system,sans-serif;font-style:normal;text-align:center;padding:0 4px"></i></button><button id="me" class="hb" aria-label="Entrar">Entrar</button><button id="plus" aria-label="Novo">+</button></div></header>
 
 <main id="app"><div class="empty">Carregando…</div></main>
+<div id="onb" role="dialog" aria-modal="true" aria-label="Boas-vindas"><div class="in" id="onbc"></div></div>
 <div id="dlg"><div class="card" id="dlgc"></div></div>
 <div id="toast"></div>
 <nav class="bnav" id="tabs">
@@ -361,7 +396,7 @@ function x1Stats(f,inX1){
  const rows=Object.values(P).sort((a,b)=>b.v-a.v||(b.sp-b.sc)-(a.sp-a.sc));
  return (inX1?'':'<h2>X1</h2>')+'<div class="card"><h2 style="margin-top:0">Retrospecto X1</h2><table><thead><tr><th class="l">Jogador</th><th>J</th><th>V</th><th>D</th><th>Sets/games</th></tr></thead><tbody>'+rows.map(r=>'<tr><td class="l b">'+esc(nm(r.id))+'</td><td>'+r.j+'</td><td>'+r.v+'</td><td>'+r.d+'</td><td>'+r.sp+'-'+r.sc+'</td></tr>').join('')+'</tbody></table>'+
  '<h3>Confrontos</h3><table><tbody>'+Object.values(pr).map(q=>'<tr><td class="l">'+esc(nm(q.a))+' × '+esc(nm(q.b))+'</td><td class="b">'+q.va+'-'+q.vb+'</td><td>'+(q.va===q.vb?'Empate':esc(nm(q.va>q.vb?q.a:q.b)))+'</td></tr>').join('')+'</tbody></table></div>'}
-const RULES=`<div class="rules">
+const RULES=`<div class="rules"><div class="card"><div class="row"><b class="sp">Instalar no celular</b><button class="sec" data-a="installg">Ver passo a passo</button></div></div>
 <div class="card"><h2>Squash</h2>
 <p class="mut" style="margin-top:0">O guia completo para quem está começando. As medidas seguem a quadra oficial.</p>
 
@@ -504,18 +539,18 @@ function rankView(){
  return h}
 
 function meDlg(){
- if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.':'Este e-mail só pode ver. Peça ao Du para liberar a edição.')+'</p><div class="row"><button class="sec" data-a="out">Sair</button><button class="pri" data-a="x">Fechar</button></div>');return}
+ if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.':'Este e-mail só pode ver. Peça ao Du para liberar a edição.')+'</p><div class="row"><button class="pri" data-a="inviteapp">Convidar a turma</button><button class="sec" data-a="installg">Como instalar</button></div><div class="row" style="margin-top:8px"><button class="ghost" data-a="out">Sair</button><span class="sp"></span><button class="sec" data-a="x">Fechar</button></div>');return}
  dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Para lançar placares. Na primeira vez, toque em <b>Criar acesso</b>, confirme pelo e-mail e depois entre aqui.</p><form id="lf"><input type="email" name="em" required autocomplete="username" placeholder="seu@email.com" style="width:100%"><input type="password" name="pw" required minlength="6" autocomplete="current-password" placeholder="Senha (mín. 6)" style="width:100%;margin-top:8px"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="signup">Criar acesso</button><span class="sp"></span><button class="ghost" type="button" data-a="forgot">Esqueci a senha</button></div></form>')}
 function newPwDlg(){dialog('<h2 style="margin-top:0">Nova senha</h2><form id="pf"><input type="password" name="pw" required minlength="6" autocomplete="new-password" placeholder="Nova senha (mín. 6)" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Salvar senha</button></div></form>')}
 
-const EMAILP={'eduardoprochet@gmail.com':'du','felipemorenoadv@gmail.com':'dila','lucasdezam@gmail.com':'dezam','jpcmonteiro.adv@gmail.com':'boy'};
+const EMAILP={};
 function allGames(){const g=[];
  S.matches.forEach(m=>{if(m.sa==null)return;const t=tour(m.t);if(!t)return;g.push({sp:t.sport,a:m.a,b:m.b,sa:m.sa,sb:m.sb,at:m.at||0,ctx:t.name+' · R'+m.r,k:'t',tid:t.id})});
  S.xs.forEach(x=>{g.push({sp:x.sport,a:x.a,b:x.b,sa:x.wa,sb:x.wb,det:x.sets.map(s=>s[0]+'-'+s[1]).join(', '),d:x.sets.reduce((q,v)=>q+v[0]-v[1],0),at:x.at||0,ctx:'X1 · '+fmtName(x.sport,x.best||x.sets.length),k:'x'})});
  return g.sort((p,q)=>p.at-q.at)}
 function profView(){
  if(!S.players.length)return '<div class="card empty">Carregando…</div>';
- let pid=S.pid;if(!pid&&S.user)pid=EMAILP[(S.user.email||'').toLowerCase()];if(!pid){try{pid=localStorage.getItem('sqt-pid')}catch(e){}}
+ let pid=S.pid;if(!pid&&S.user)pid=S.mePid;if(!pid){try{pid=localStorage.getItem('sqt-pid')}catch(e){}}
  if(!S.players.find(p=>p.id===pid))pid=S.players[0].id;S.pid=pid;
  const P=S.players.find(p=>p.id===pid),me=pid;
  const chips='<div class="pf-chips">'+S.players.map(p=>'<button data-a="prof" data-id="'+esc(p.id)+'" aria-pressed="'+(p.id===pid)+'">'+av(p.id,52)+esc(p.name)+'</button>').join('')+'</div>';
@@ -555,7 +590,7 @@ function profView(){
   (big?'<p class="note">Maior vitória: '+big.ms+'-'+big.os+' contra '+esc(nm(big.op))+' ('+esc(big.ctx)+').</p>':'')+'</div>';
  return h}
 
-const myPid=()=>S.user?EMAILP[(S.user.email||'').toLowerCase()]:null;
+const myPid=()=>S.user?S.mePid||null:null;
 const todayStr=()=>today();
 const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const SITE=location.origin+location.pathname;
@@ -612,6 +647,53 @@ function feedDlg(){const E=events().slice(0,40),perm=window.Notification?Notific
  (E.length?E.map(e=>'<div class="ev'+(e.at>lastSeen?' new':'')+'"><span style="font-size:22px">'+e.ic+'</span><div><b>'+esc(e.t)+'</b><small>'+esc(e.s||'')+(e.at?' · '+new Date(e.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</small></div><a class="wa" target="_blank" rel="noopener" href="'+waLink(e.ic+' '+e.t+(e.s?' — '+e.s:'')+' '+SITE)+'" aria-label="Enviar no WhatsApp">✆</a></div>').join(''):'<p class="mut">Nada por aqui ainda.</p>'));
  lastSeen=Date.now();try{localStorage.setItem('sqt-seen',lastSeen)}catch(e){}checkNew()}
 
+const O={step:'welcome',pid:null,mode:'login',err:'',busy:false,os:/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'android':'pc'};
+const isStandalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+function onb(step){if(step)O.step=step;O.err='';$('#onb').classList.add('on');onbRender()}
+function onbClose(){$('#onb').classList.remove('on');try{localStorage.setItem('sqt-welcomed','1')}catch(e){}render()}
+const SHAREI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+function installHtml(){const o=O.os;
+ const ios='<div class="steps"><div class="stp"><i>1</i><div><b>Abra no Safari</b><span>No iPhone, o app só instala pelo Safari.</span></div></div><div class="stp"><i>'+SHAREI+'</i><div><b>Toque em Compartilhar</b><span>O quadrado com a seta, na barra do Safari.</span></div></div><div class="stp"><i>＋</i><div><b>Adicionar à Tela de Início</b><span>Role a lista se não aparecer e confirme em Adicionar.</span></div></div></div>';
+ const and='<div class="steps"><div class="stp"><i>1</i><div><b>Abra no Chrome</b><span>Use o navegador Chrome do Android.</span></div></div><div class="stp"><i>⋮</i><div><b>Toque nos três pontinhos</b><span>No canto de cima do Chrome.</span></div></div><div class="stp"><i>＋</i><div><b>Instalar app</b><span>Ou "Adicionar à tela inicial". Confirme em Instalar.</span></div></div></div>'+(instEv?'<button class="pri bb" data-o="inst" style="margin-top:12px">Instalar agora</button>':'');
+ return '<div class="tabs2"><button data-o="os" data-v="ios" aria-pressed="'+(o==='ios')+'">iPhone</button><button data-o="os" data-v="android" aria-pressed="'+(o!=='ios')+'">Android</button></div>'+(o==='ios'?ios:and)}
+function onbRender(){const c=$('#onbc'),st=O.step,pl=S.players;let h='';
+ const top=(back)=>'<div class="top">'+(back?'<button class="back" data-o="go" data-v="'+back+'">‹ Voltar</button>':'<span></span>')+'<button class="x" data-o="close" aria-label="Fechar">✕</button></div>';
+ if(st==='welcome'){h=top()+'<div class="logo">'+LOGO+'</div><h1 style="text-align:center">Squash &amp; Tênis</h1><p class="lead2" style="text-align:center">Torneios, X1, ranking e a agenda da turma, tudo num lugar só.</p>'+
+   (!isStandalone()?'<div class="card" style="padding:14px"><b>Instale no celular</b><p class="mut" style="margin:4px 0 10px">Fica com a nossa logo na tela inicial e abre em tela cheia, como um app.</p>'+installHtml()+'</div>':'')+
+   '<div class="stack"><button class="pri bb" data-o="go" data-v="who">Sou da turma: entrar</button><button class="sec bb" data-o="close">Só quero ver</button></div>'}
+ else if(st==='who'){h=top('welcome')+'<h1>Quem é você?</h1><p class="lead2">Toque na sua foto.</p><div class="pick">'+pl.map(p=>'<button data-o="pick" data-v="'+esc(p.id)+'" aria-pressed="'+(O.pid===p.id)+'">'+av(p.id,72)+'<b>'+esc(p.name)+'</b></button>').join('')+'</div>'}
+ else if(st==='auth'){const p=pl.find(x=>x.id===O.pid),sg=O.mode==='signup';
+  h=top('who')+'<h1>'+(sg?'Crie sua senha':'Entrar')+'</h1>'+(p?'<div class="me">'+av(p.id,52)+'<div><b style="font-size:18px">Oi, '+esc(p.name)+'!</b><div class="mut">'+(sg?'Primeira vez? Crie uma senha para lançar placares.':'Que bom te ver de volta.')+'</div></div></div>':'')+
+  '<div class="seg"><button data-o="mode" data-v="login" aria-pressed="'+(!sg)+'">Já tenho senha</button><button data-o="mode" data-v="signup" aria-pressed="'+sg+'">Primeira vez</button></div>'+
+  '<form id="obf"><label class="f" for="obe">E-mail</label><div class="fi"><input id="obe" type="email" name="em" required autocomplete="username" inputmode="email" placeholder="seu@email.com" value="'+esc(O.em||'')+'"></div>'+
+  '<label class="f" for="obp">'+(sg?'Crie uma senha':'Senha')+'</label><div class="fi"><input id="obp" type="password" name="pw" required minlength="6" autocomplete="'+(sg?'new-password':'current-password')+'" placeholder="Mínimo 6 caracteres"><button type="button" class="eye" data-o="eye" aria-label="Mostrar senha">👁</button></div>'+
+  '<div class="err" role="alert">'+esc(O.err)+'</div><div class="stack" style="margin-top:8px"><button class="pri bb" type="submit"'+(O.busy?' disabled':'')+'>'+(O.busy?'Aguarde…':sg?'Criar acesso':'Entrar')+'</button>'+(!sg?'<button type="button" class="ghost" data-o="forgot">Esqueci minha senha</button>':'<p class="hint" style="text-align:center">Use o e-mail que o Du liberou para você.</p>')+'</div></form>'}
+ else if(st==='done'){const p=pl.find(x=>x.id===(S.mePid||O.pid));h=top()+'<div class="ok">🎉</div><h1 style="text-align:center">Tudo certo'+(p?', '+esc(p.name):'')+'!</h1><p class="lead2" style="text-align:center">'+(S.canEdit?'Você já pode lançar placares, marcar que está disponível e convidar a turma para jogar.':'Você entrou, mas este e-mail ainda não pode lançar placares. Peça ao Du para liberar.')+'</p>'+
+   (!isStandalone()?'<div class="card" style="padding:14px"><b>Agora instale no celular</b>'+installHtml()+'</div>':'')+'<div class="stack"><button class="pri bb" data-o="close">Começar</button></div>'}
+ else if(st==='install'){h=top()+'<h1>Instalar no celular</h1><p class="lead2">Leva 10 segundos.</p>'+installHtml()+'<div class="stack"><button class="pri bb" data-o="close">Pronto</button></div>'}
+ c.innerHTML=h;const f=c.querySelector('#obe');if(f&&!f.value)setTimeout(()=>f.focus(),50)}
+function inviteText(){return '🎾 *Squash & Tênis* – o app da nossa turma!\n\nTorneios, X1, ranking, perfil de cada um e convites para jogar.\n\n👉 Abra: '+SITE+'?convite=1\n\n📱 *iPhone:* abra no Safari → Compartilhar → Adicionar à Tela de Início\n🤖 *Android:* abra no Chrome → ⋮ → Instalar app\n\n🔑 Para lançar placares: toque em *Entrar*, escolha sua foto e crie sua senha com o seu e-mail.'}
+function inviteAppDlg(){dialog('<h2 style="margin-top:0">Convidar a turma</h2><p class="mut" style="margin-top:0">Manda o convite com o link e o passo a passo de instalação.</p><pre style="white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:12px;font:14px/1.45 -apple-system,sans-serif;max-height:40vh;overflow:auto">'+esc(inviteText())+'</pre><div class="row"><a class="pri" style="display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;background:#25d366;color:#fff" target="_blank" rel="noopener" href="'+waLink(inviteText())+'">Enviar no WhatsApp</a><button class="sec" data-a="copyinv">Copiar texto</button><button class="ghost" data-a="x">Fechar</button></div>')}
+document.getElementById('onb').addEventListener('click',async e=>{const b=e.target.closest('[data-o]');if(!b)return;const a=b.dataset.o,v=b.dataset.v;
+ if(a==='close')onbClose();else if(a==='go')onb(v);else if(a==='pick'){O.pid=v;O.mode=localStorage.getItem('sqt-had-'+v)?'login':'signup';onb('auth')}
+ else if(a==='mode'){const f=$('#obe');if(f)O.em=f.value;O.mode=v;onbRender()}
+ else if(a==='eye'){const i=$('#obp');i.type=i.type==='password'?'text':'password'}
+ else if(a==='os'){O.os=v;onbRender()}
+ else if(a==='inst'&&instEv){instEv.prompt();await instEv.userChoice;instEv=null;onbRender()}
+ else if(a==='forgot'){const em=($('#obe').value||'').trim().toLowerCase();if(!em){O.err='Digite seu e-mail acima.';onbRender();return}
+  const {error}=await S.sb.auth.resetPasswordForEmail(em,{redirectTo:SITE});O.em=em;O.err=error?'Não foi possível enviar agora. Tente mais tarde.':'Se o e-mail estiver cadastrado, chega um link para criar nova senha.';onbRender()}});
+document.getElementById('onb').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id!=='obf')return;const em=f.em.value.trim().toLowerCase(),pw=f.pw.value;O.em=em;
+ if(pw.length<6){O.err='A senha precisa ter pelo menos 6 caracteres.';onbRender();return}
+ O.busy=true;O.err='';onbRender();
+ if(O.mode==='signup'){const {data,error}=await S.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE}});O.busy=false;
+  if(error){O.err=/registered|exists/i.test(error.message)?'Esse e-mail já tem senha. Toque em "Já tenho senha".':/rate|limit/i.test(error.message)?'Muitas tentativas agora. Espere alguns minutos.':'Não foi possível criar o acesso: '+error.message;onbRender();return}
+  try{localStorage.setItem('sqt-had-'+O.pid,'1')}catch(e){}
+  if(!data.session){O.mode='login';O.err='Quase lá: confirme pelo link que enviamos para '+em+' e depois entre com sua senha.';onbRender();return}
+ }else{const {error}=await S.sb.auth.signInWithPassword({email:em,password:pw});O.busy=false;
+  if(error){O.err=/confirm/i.test(error.message)?'Falta confirmar o e-mail. Veja a caixa de entrada e o spam.':'E-mail ou senha incorretos.';onbRender();return}
+  try{localStorage.setItem('sqt-had-'+O.pid,'1')}catch(e){}}
+ setTimeout(()=>onb('done'),500)});
+
 function dialog(html){$('#dlgc').innerHTML=html;$('#dlg').style.display='flex'}
 function closeDlg(){$('#dlg').style.display='none'}
 function newDlg(){
@@ -637,6 +719,9 @@ document.addEventListener('click',async e=>{
  else if(a==='invok'||a==='invno'){const me=myPid();await save(()=>S.db.doc('invites/'+b.dataset.id).update({status:a==='invok'?'aceito':'recusado',resp:me,resp_at:Date.now()}),a==='invok'?'Convite aceito!':'Convite recusado.')}
  else if(a==='invdel'){await save(()=>S.db.doc('invites/'+b.dataset.id).delete(),'Convite cancelado.')}
  else if(a==='notif'){try{const r=await Notification.requestPermission();toast(r==='granted'?'Notificações ativadas.':'Notificações não ativadas.')}catch(e){toast('Este navegador não suporta notificações.')}feedDlg()}
+ else if(a==='inviteapp')inviteAppDlg();
+ else if(a==='installg'){closeDlg();onb('install')}
+ else if(a==='copyinv'){try{await navigator.clipboard.writeText(inviteText());toast('Texto copiado.')}catch(e){toast('Não deu para copiar.')}}
  else if(a==='prof'){S.pid=b.dataset.id;try{localStorage.setItem('sqt-pid',S.pid)}catch(e){}S.view='perfil';render();scrollTo(0,0)}
  else if(a==='new')newDlg();
  else if(a==='out'){closeDlg();await S.sb.auth.signOut();toast('Você saiu.')}
@@ -734,19 +819,18 @@ setTimeout(()=>{const sp=$('#splash');sp.classList.add('out');setTimeout(()=>sp.
   collection(tbl){return{doc:()=>({set:async o=>{chk(await sb.from(tbl).insert(fix(tbl,o)));await load(tbl)}})}}};
  render();
  async function who(session){S.user=session&&session.user||null;S.canEdit=false;
-  if(S.user){const {data}=await sb.from('editors').select('email').limit(1);S.canEdit=!!(data&&data.length)}render()}
+  S.mePid=null;if(S.user){const {data}=await sb.from('editors').select('email,player').limit(1);S.canEdit=!!(data&&data.length);S.mePid=data&&data[0]&&data[0].player||null}render()}
  sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{who(session);if(ev==='PASSWORD_RECOVERY')newPwDlg()},0)});
  const {data:{session}}=await sb.auth.getSession();await who(session);
  await Promise.all(Object.keys(MAP).map(load));
  const pend={};sb.channel('mudancas').on('postgres_changes',{event:'*',schema:'public'},p=>{const t=p.table;if(!MAP[t])return;clearTimeout(pend[t]);pend[t]=setTimeout(()=>load(t),250)}).subscribe();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(MAP).forEach(load)});
 })();
-$('#me').addEventListener('click',meDlg);
+$('#me').addEventListener('click',()=>S.user?meDlg():onb('who'));
 $('#bell').addEventListener('click',feedDlg);
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#inst').style.display=''});
 $('#inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('#inst').style.display='none'});
-{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let seen=false;try{seen=localStorage.getItem('sqt-ios')==='1'}catch(e){}
- if(ios&&!standalone&&!seen){const d=document.createElement('div');d.id='iosb';d.innerHTML='<span style="flex:1">Para instalar: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span><button class="sec" style="min-height:36px">OK</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{d.remove();try{localStorage.setItem('sqt-ios','1')}catch(e){}}}}
+{let w=false;try{w=localStorage.getItem('sqt-welcomed')==='1'}catch(e){}const q=new URLSearchParams(location.search);if(q.has('convite')||(!w&&!isStandalone()))setTimeout(()=>{if(!S.user)onb('welcome')},1900)}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
