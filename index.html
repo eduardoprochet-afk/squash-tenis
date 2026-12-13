@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Squash &amp; Tênis</title>
+<meta name="description" content="Torneios, X1 e ranking de squash e tênis da turma.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a6fe0">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Squash &amp; Tênis">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Squash &amp; Tênis">
+<meta property="og:description" content="Torneios · X1 · Ranking">
+<meta property="og:image" content="https://eduardoprochet-afk.github.io/squash-tenis/thumb.png">
+<meta property="og:url" content="https://eduardoprochet-afk.github.io/squash-tenis/">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+
+<style>
+:root{color-scheme:light dark;--bg1:light-dark(#e8edf7,#06080f);--ink:light-dark(#0b0d12,#f2f4f8);--mut:light-dark(#5d6470,#9ba2ae);--glass:light-dark(rgba(255,255,255,.6),rgba(30,33,44,.52));--glass2:light-dark(rgba(255,255,255,.86),rgba(40,44,58,.8));--stroke:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.09));--line:light-dark(rgba(15,20,30,.08),rgba(255,255,255,.08));--soft:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--sq:#0a7aff;--tn:#1e9e52;--acc:var(--sq);--win:light-dark(#18904a,#4fd88a);--loss:light-dark(#7a8699,#8f9bb0);--sh:0 10px 30px light-dark(rgba(25,35,70,.10),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--bg1);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(38% 32% at 12% 8%,color-mix(in srgb,var(--acc) 50%,transparent),transparent 70%),radial-gradient(34% 30% at 92% 22%,light-dark(#7cd0ff99,#1d4f9488),transparent 70%),radial-gradient(44% 38% at 72% 88%,light-dark(#9de8bb99,#0f5c3b88),transparent 70%),radial-gradient(30% 30% at 8% 78%,light-dark(#c7b9ff88,#3a2b7e77),transparent 70%)}
+h1,h2,h3,.big,.pts,.sc,.mn{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;transition:transform .12s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header,.bnav,.card,#toast{-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px)}
+header{position:sticky;top:0;z-index:5;background:var(--glass);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+.hw{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#art{width:46px;height:46px;flex:none;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#art svg{width:100%;height:100%;overflow:visible}
+header h1{margin:0;font-size:30px;line-height:1.05;font-weight:800}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{margin-left:auto;flex:none;min-height:38px;padding:0 14px;font-size:14px;background:var(--soft);color:var(--ink)}
+.hb+.hb,.hb+#plus{margin-left:0}
+#iosb{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;max-width:620px;margin:0 auto;background:var(--glass2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--stroke);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);display:flex;gap:10px;align-items:center;font-size:14px}
+#plus{flex:none;background:var(--acc);color:#fff;width:42px;height:42px;min-height:42px;padding:0;font-size:26px;line-height:1;font-weight:400;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--sh)}
+.bnav button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-height:52px;border-radius:22px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.bnav svg{width:23px;height:23px}
+.ic{display:grid;place-items:center}
+.bnav button[aria-selected=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+main{max-width:900px;margin:0 auto;padding:16px 14px calc(112px + env(safe-area-inset-bottom))}
+.card{background:var(--glass);border:1px solid var(--stroke);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero{position:relative;overflow:hidden;color:#fff;border:1px solid #ffffff55;background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 50%,color-mix(in srgb,var(--acc) 70%,#000));box-shadow:0 14px 34px color-mix(in srgb,var(--acc) 35%,transparent)}
+.hero::after{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,#ffffff38,transparent);pointer-events:none}
+.hero .mut,.hero .tt+div{color:#ffffffd6}.hero .big{color:#fff}.hero .lead{border-color:#ffffff40}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+.pri{background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sec{background:var(--soft)}
+.ghost{background:transparent;color:var(--mut);padding:0 10px}
+select,input[type=text],input[type=number]{min-height:44px;border:1px solid var(--line);background:var(--glass2);border-radius:14px;padding:0 12px;font-size:16px}
+.tt{font-size:26px;line-height:1.08;margin:0;font-weight:800}
+.mut{color:var(--mut);font-size:14px}
+.lead{display:flex;gap:14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.big{font-size:42px;font-weight:800;line-height:1;color:var(--acc)}
+.sub{display:flex;gap:2px;overflow-x:auto;margin:0 0 14px;background:var(--soft);padding:3px;border-radius:14px}
+.sub button{background:transparent;white-space:nowrap;flex:1 0 auto;min-height:38px;border-radius:11px;color:var(--mut);font-size:15px}
+.sub button[aria-pressed=true]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+h2{font-size:21px;margin:18px 0 8px;font-weight:700}
+h3{font-size:18px;margin:14px 0 6px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;color:var(--mut);font-size:12px;text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+td{text-align:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.l,th.l{text-align:left}
+td.b{font-weight:700}
+tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
+.w{color:var(--win);font-weight:700}.x{color:var(--loss)}
+.match{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:0}
+.mn{font-weight:700;color:var(--mut);font-size:17px;text-align:center}
+.vs{font-weight:600}.vs small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.sc{font-size:22px;font-weight:700;white-space:nowrap}
+.form{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;background:var(--soft);padding:12px;border-radius:16px}
+.form label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.form input,.setrow input{width:100%;text-align:center;font-size:22px;font-weight:700}
+.form .x2{font-size:20px;padding-bottom:10px;color:var(--mut)}
+.form .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.warn{grid-column:1/-1;color:var(--loss);font-size:14px}
+.empty{text-align:center;padding:28px 10px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 14px;min-height:44px}
+.chip input{width:18px;height:18px;accent-color:var(--acc)}
+.hcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;cursor:pointer}
+.tag{font-size:12px;font-weight:700;color:#fff;border-radius:8px;padding:3px 8px;background:var(--sq)}
+.tag.tenis{background:var(--tn)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(20,22,28,.82);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;display:none;z-index:9;max-width:90vw;box-shadow:var(--sh)}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:8}
+#dlg .card{background:var(--glass2);max-width:460px;width:100%;max-height:88vh;overflow:auto;border-radius:26px}
+@media(max-width:600px){#dlg{align-items:flex-end;padding:0}#dlg .card{border-radius:28px 28px 0 0;margin:0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.xf{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.two select{width:100%}
+.setrow{display:grid;grid-template-columns:64px minmax(0,1fr) 16px minmax(0,1fr);gap:8px;align-items:center}
+.setrow b{text-align:center;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.xrow:last-child{border-bottom:0}
+.rules h2{margin-top:0}.rules h3{margin-top:18px}.rules ul{margin:0;padding-left:20px}.rules li{margin:5px 0}
+.av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex:none;box-shadow:0 0 0 3px var(--glass2),0 4px 10px rgba(0,0,0,.15)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:4px 0}
+.pd{text-align:center;display:grid;justify-items:center;gap:6px}
+.pd b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .bar{width:100%;border-radius:18px 18px 10px 10px;color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center;align-content:center;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 60%,#fff),var(--acc));box-shadow:inset 0 1px 0 #ffffff80}
+.pd .bar small{display:block;font-size:11px;font-weight:600;opacity:.9}
+.rk{display:grid;grid-template-columns:24px 42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rk:last-child{border-bottom:0}
+.rk .pos{font-weight:800;color:var(--mut);text-align:center}
+.rk .nm{font-weight:700}.rk .det{font-size:13px;color:var(--mut)}
+.pts{font-size:26px;font-weight:800;text-align:right;line-height:1}.pts small{display:block;font-size:11px;color:var(--mut);font-weight:600;letter-spacing:0}
+.fm{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.fm i{width:7px;height:7px;border-radius:50%;background:var(--loss);opacity:.7}.fm i.v{background:var(--win);opacity:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.stats div{background:var(--soft);border-radius:16px;padding:10px;text-align:center}.stats b{display:block;font-size:22px;font-weight:800}.stats span{font-size:12px;color:var(--mut)}
+#splash{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:radial-gradient(60% 50% at 20% 15%,light-dark(#8cc8ff,#173e7a),transparent),radial-gradient(55% 45% at 85% 90%,light-dark(#9de8bb,#0f5c3b),transparent),var(--bg1);transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sl{width:132px;height:132px;margin-bottom:10px;filter:drop-shadow(0 18px 30px rgba(10,80,160,.35));animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+#splash .sl svg{width:100%;height:100%}
+#splash b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;animation:up .55s .3s both}
+#splash span{color:var(--mut);font-size:15px;font-weight:600;animation:up .55s .45s both}
+#splash i{display:block;width:120px;height:4px;border-radius:4px;margin-top:18px;background:var(--soft);overflow:hidden;animation:up .4s .5s both}
+#splash i::after{content:"";display:block;height:100%;width:40%;border-radius:4px;background:linear-gradient(90deg,#0a7aff,#1e9e52);animation:load 1s .6s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes up{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+</style>
+</head><body>
+<div id="splash" aria-hidden="true"><div class="sl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="spS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#spA)"/><g transform="translate(6 10) scale(.9)"><g transform="translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="spt"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs><g clip-path="url(#spt)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g><g transform="translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="sps"><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs><g clip-path="url(#sps)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g></g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#spS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg></div><b>Squash &amp; Tênis</b><span>Torneios · X1 · Ranking</span><i></i></div>
+
+<header><div class="hw"><div id="art" aria-hidden="true"></div><div style="min-width:0"><h1 id="ttl">Squash</h1><p id="stl"></p></div><button id="inst" class="hb" style="display:none">Instalar</button><button id="me" class="hb" aria-label="Entrar">Entrar</button><button id="plus" aria-label="Novo">+</button></div></header>
+
+<main id="app"><div class="empty">Carregando…</div></main>
+<div id="dlg"><div class="card" id="dlgc"></div></div>
+<div id="toast"></div>
+<nav class="bnav" id="tabs">
+<button data-v="squash" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c4.2 0 5 4.8 4.3 8-.5 2.3-2.4 4.5-4.3 5.5-1.9-1-3.8-3.2-4.3-5.5-.7-3.2.1-8 4.3-8z"/><path d="M12 16v6"/><circle cx="19" cy="19" r="1.6" fill="currentColor"/></svg></span>Squash</button>
+<button data-v="tenis" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/></svg></span>Tênis</button>
+<button data-v="x1" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M12 12l0 0"/><path d="M6 15l3 3M18 15l-3 3"/></svg></span>X1</button>
+<button data-v="rank" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6h4v6M10 20V8h4v12M14 20v-9h4v9"/></svg></span>Ranking</button>
+<button data-v="hist" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span>Histórico</button>
+<button data-v="regras" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg></span>Regras</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={view:'squash',tid:{squash:null,tenis:null},sub:'jogos',hsport:'all',open:null,edit:null,draft:{},players:[],tours:[],matches:[],ready:{p:0,t:0,m:0,x:0},db:null,pending:false,stale:false,xs:[],canEdit:false,user:null,xsport:'all',rsport:'all',x1:{sp:'squash',a:'',b:'',best:3,sets:[['',''],['','']],warn:false}};
+try{const v=localStorage.getItem('sqt-view');if(v)S.view=v}catch(e){}
+const SPORT={squash:{n:'Squash',u:'pontos',fmt:'Game único até 11 (vantagem de 2 no 10-10)'},tenis:{n:'Tênis',u:'games',fmt:'1 set de 6 games (tie-break no 6-6)'}};
+
+const STR=(clip)=>{let l='';for(let x=36;x<=84;x+=6)l+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="90"/>';for(let y=8;y<=84;y+=6)l+='<line x1="30" y1="'+y+'" x2="90" y2="'+y+'"/>';return '<g clip-path="url(#'+clip+')" stroke="#fff" stroke-width="1.3" opacity=".75">'+l+'</g>'};
+const TEN=(id,tr)=>'<g transform="'+tr+'"><defs><clipPath id="'+id+'"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs>'+STR(id)+'<ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g>';
+const SQU=(id,tr)=>{const d='M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z';return '<g transform="'+tr+'"><defs><clipPath id="'+id+'"><path d="'+d+'" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs>'+STR(id)+'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g>'};
+const TBALL='<circle cx="100" cy="94" r="11" fill="#d8f04a"/><path d="M90 89 C96 92 96 98 91 101 M110 88 C104 91 104 98 109 100" stroke="#fff" stroke-width="1.8" fill="none"/>';
+const SBALL='<circle cx="100" cy="96" r="7" fill="#111" stroke="#fff" stroke-width="1.5"/><circle cx="97.5" cy="94" r="1.5" fill="#f5d000"/><circle cx="102" cy="94" r="1.5" fill="#f5d000"/>';
+const LOGO='<svg viewBox="0 0 120 120"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="lgS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#lgA)"/><g transform="translate(6 10) scale(.9)">'+TEN('lt','translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)')+SQU('ls','translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)')+'</g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#lgS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg>';
+const TILE=(id,a,b,inner)=>'<svg viewBox="0 0 120 120"><defs><linearGradient id="h'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><radialGradient id="hs'+id+'" cx=".3" cy=".12" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#h'+id+')"/>'+inner+'<rect width="120" height="120" rx="28" fill="url(#hs'+id+')"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg>';
+const W='fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+const HEAD={
+ squash:TILE('q','#3a9bff','#0a5fd6','<g transform="translate(10 8) scale(.84)">'+SQU('kq','rotate(-30 60 60)')+SBALL+'</g>'),
+ tenis:TILE('t','#3fcf7a','#14813f','<g transform="translate(10 8) scale(.84)">'+TEN('kt','rotate(-30 60 60)')+TBALL+'</g>'),
+ x1:TILE('x','#ffb340','#f07800','<g transform="translate(4 2) scale(.82)">'+TEN('kx1','rotate(-30 60 74) scale(.8) translate(14 8)')+SQU('kx2','rotate(30 60 74) scale(.8) translate(14 8)')+'</g><circle cx="86" cy="88" r="20" fill="#fff"/><text x="86" y="96" text-anchor="middle" font-size="22" font-weight="800" font-family="-apple-system,Helvetica,Arial,sans-serif" fill="#f07800">X1</text>'),
+ rank:TILE('r','#8a88ff','#4b48d6','<rect x="18" y="62" width="26" height="34" rx="5" fill="#fff" opacity=".85"/><rect x="47" y="44" width="26" height="52" rx="5" fill="#fff"/><rect x="76" y="72" width="26" height="24" rx="5" fill="#fff" opacity=".7"/><text x="60" y="82" text-anchor="middle" font-size="22" font-weight="800" font-family="-apple-system,Helvetica,Arial,sans-serif" fill="#4b48d6">1</text><path d="M46 36 L50 22 L56 30 L60 18 L64 30 L70 22 L74 36Z" fill="#ffd60a"/>'),
+ hist:TILE('h','#ffcf4d','#e09400','<path d="M40 24h40v20a20 20 0 0 1-40 0z" fill="#fff"/><path d="M40 30H28a14 14 0 0 0 14 16M80 30h12a14 14 0 0 1-14 16" '+W.replace('7','6')+'/><path d="M60 64v14" '+W+'/><rect x="42" y="80" width="36" height="9" rx="3" fill="#fff"/><rect x="36" y="89" width="48" height="9" rx="3" fill="#fff"/>'),
+ regras:TILE('g','#7c8aa5','#3f4a5e','<path d="M28 30a6 6 0 0 1 6-6h52v66H34a6 6 0 0 0-6 6z" fill="#fff"/><path d="M28 96a6 6 0 0 1 6-6h52v6H34" fill="#dfe5ee"/><path d="M42 42h30M42 54h30M42 66h20" stroke="#3f4a5e" stroke-width="5" stroke-linecap="round"/>')};
+const ART={tenis:'<svg viewBox="0 0 120 120">'+TEN('ct','rotate(-30 60 60)')+TBALL+'</svg>',squash:'<svg viewBox="0 0 120 120">'+SQU('cs','rotate(-30 60 60)')+SBALL+'</svg>',
+ both:'<svg viewBox="0 0 120 120">'+TEN('ct2','rotate(-28 60 70) scale(.85) translate(10 6)')+SQU('cs2','rotate(28 60 70) scale(.85) translate(10 6)')+'</svg>'};
+const BEST={squash:[1,3,5],tenis:[1,3]};
+const nm=id=>(S.players.find(p=>p.id===id)||{name:id}).name;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const br=d=>d?d.split('-').reverse().join('/'):'';
+
+function valid(sport,a,b){const w=Math.max(a,b),l=Math.min(a,b);if(a===b)return false;
+ if(sport==='squash')return (w===11&&l<=9)||(w>=12&&w-l===2);
+ return (w===6&&l<=4)||(w===7&&(l===5||l===6))}
+
+function stand(t,ms){
+ const R={},ids=new Set(t.players);ms.forEach(m=>{if(m.sa!=null){ids.add(m.a);ids.add(m.b)}});ids.forEach(id=>R[id]={id,j:0,v:0,d:0,pf:0,pa:0});
+ ms.forEach(m=>{if(m.sa==null||!R[m.a]||!R[m.b])return;const A=R[m.a],B=R[m.b];A.j++;B.j++;A.pf+=m.sa;A.pa+=m.sb;B.pf+=m.sb;B.pa+=m.sa;if(m.sa>m.sb){A.v++;B.d++}else{B.v++;A.d++}});
+ const rows=Object.values(R);rows.forEach(r=>r.s=r.pf-r.pa);
+ const h2h=(grp)=>{const ids=grp.map(r=>r.id),w={};ids.forEach(i=>w[i]=0);ms.forEach(m=>{if(m.sa!=null&&ids.includes(m.a)&&ids.includes(m.b))w[m.sa>m.sb?m.a:m.b]++});return w};
+ rows.sort((x,y)=>y.v-x.v||y.s-x.s);
+ const out=[];for(let i=0;i<rows.length;){let k=i;while(k<rows.length&&rows[k].v===rows[i].v&&rows[k].s===rows[i].s)k++;const g=rows.slice(i,k);if(g.length>1){const w=h2h(g);g.sort((x,y)=>w[y.id]-w[x.id]||y.pf-x.pf)}out.push(...g);i=k}
+ return out}
+
+function genRound(players,last){
+ const ids=[...players].sort(()=>Math.random()-.5);if(ids.length%2)ids.push(null);
+ const n=ids.length,arr=ids.slice(),pairs=[];
+ for(let r=0;r<n-1;r++){for(let i=0;i<n/2;i++){const a=arr[i],b=arr[n-1-i];if(a&&b)pairs.push([a,b])}arr.splice(1,0,arr.pop())}
+ const out=[],li={};let prev=last||[],k=0;
+ while(pairs.length){let bi=0,bs=-1e9;pairs.forEach((p,i)=>{let s=0;if(prev.includes(p[0])||prev.includes(p[1]))s-=1000;s+=Math.min(k-(li[p[0]]??-9),k-(li[p[1]]??-9));if(s>bs){bs=s;bi=i}});const p=pairs.splice(bi,1)[0];out.push(p);prev=p;li[p[0]]=li[p[1]]=k;k++}
+ return out}
+
+const tm=tid=>S.matches.filter(m=>m.t===tid).sort((a,b)=>a.n-b.n);
+const tour=tid=>S.tours.find(t=>t.id===tid);
+
+async function addRound(t,fresh){
+ const ms=fresh?[]:tm(t.id),done=ms.filter(m=>m.sa!=null).sort((a,b)=>(a.at||0)-(b.at||0)),lastM=done[done.length-1];
+ const r=(t.rounds||0)+1,pairs=genRound(t.players,lastM?[lastM.a,lastM.b]:[]),n0=ms.reduce((x,m)=>Math.max(x,m.n),0);
+ await Promise.all(pairs.map((p,i)=>{const n=n0+i+1;return S.db.doc('matches/'+t.id+'-'+String(n).padStart(3,'0')).set({t:t.id,r,n,a:p[0],b:p[1],sa:null,sb:null,at:null})}));
+ await S.db.doc('tours/'+t.id).update({rounds:r});
+ toast('Rodada '+r+' sorteada')}
+
+async function save(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){toast(e&&e.code==='invalid_argument'?'Você não tem permissão para salvar aqui.':'Não foi possível salvar. Tente de novo.')}}
+
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.view));
+ document.documentElement.style.setProperty('--acc',S.view==='tenis'||(S.view==='x1'&&S.x1.sp==='tenis')?'var(--tn)':'var(--sq)');
+ {const T={squash:'Squash',tenis:'Tênis',x1:'X1',rank:'Ranking',hist:'Histórico',regras:'Regras'};$('#ttl').textContent=T[S.view];
+  let st='';if(S.view==='squash'||S.view==='tenis'){const t=tour(S.tid[S.view])||S.tours.find(x=>x.sport===S.view&&x.status!=='encerrado');st=t?t.name:(S.ready.t?'Nenhum torneio em andamento':'')}else st={x1:'Partidas mano a mano',rank:'Torneios + X1, tudo somado',hist:'Torneios encerrados',regras:'Squash e tênis'}[S.view];$('#stl').textContent=st;
+  $('#plus').style.display=(S.view==='squash'||S.view==='tenis')&&S.db&&S.canEdit?'':'none';$('#me').textContent=S.user?(S.canEdit?'Editor':'Conta'):'Entrar';$('#plus').setAttribute('aria-label',S.view==='x1'?'Nova partida':'Novo torneio')}
+ {const el=$('#art'),k=HEAD[S.view]?S.view:'squash';if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=HEAD[k]}}
+ const a=document.activeElement;if(a&&a.closest&&a.closest('.form,.xf')){S.pending=true;return}
+ S.pending=false;const app=$('#app');
+ if(S.view==='regras'){app.innerHTML=RULES;return}
+ if(!S.db){app.innerHTML='<div class="empty">'+(S.nodb?'Não foi possível carregar o app. Confira a internet e abra de novo.':'Carregando…')+'</div>';return}
+ if(!(S.ready.p&&S.ready.t&&S.ready.m&&S.ready.x)){app.innerHTML='<div class="empty">'+(S.stale?'Não deu para buscar os dados ainda. Confira a conexão.':'Carregando…')+'</div>';return}
+ app.innerHTML=S.view==='rank'?rankView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
+
+function sportView(sp){
+ const open=S.tours.filter(t=>t.sport===sp&&t.status!=='encerrado').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(!open.length)return '<div class="card empty"><p>Nenhum torneio de '+SPORT[sp].n.toLowerCase()+' em andamento.</p>'+(S.canEdit?'<button class="pri" data-a="new">Novo torneio</button>':'')+'</div>';
+ let tid=S.tid[sp];if(!open.find(t=>t.id===tid))tid=S.tid[sp]=open[0].id;
+ const sel=open.length>1?'<select data-a="pick" aria-label="Torneio">'+open.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===tid?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select>':'';
+ return (sel?'<div class="row" style="margin-bottom:12px">'+sel+'</div>':'')+tourView(tour(tid),false)}
+
+function tourView(t,ro){
+ const ms=tm(t.id),st=stand(t,ms),played=ms.filter(m=>m.sa!=null).length,u=SPORT[t.sport].u,lead=st[0];
+ const head='<div class="card hero"><div class="row"><div class="sp"><h2 class="tt">'+esc(t.name)+'</h2><div class="mut">'+br(t.date)+' · '+esc(t.fmt||SPORT[t.sport].fmt)+' · '+t.players.length+' jogadores · '+(t.rounds||0)+' rodada'+((t.rounds||0)===1?'':'s')+'</div></div></div>'+
+ (played?'<div class="lead">'+av(lead.id,56)+'<div class="big">'+esc(nm(lead.id))+'</div><div class="mut">'+(t.status==='encerrado'?'Campeão':'Lidera')+' com '+lead.v+' vitória'+(lead.v===1?'':'s')+' · saldo '+(lead.s>0?'+':'')+lead.s+' '+u+'<br>'+played+' de '+ms.length+' jogos lançados</div></div>':'')+'</div>';
+ const subs=[['jogos','Jogos'],['class','Classificação'],['mano','Mano a mano'],['ind','Individual']];
+ const nav='<div class="sub">'+subs.map(s=>'<button data-a="sub" data-s="'+s[0]+'" aria-pressed="'+(S.sub===s[0])+'">'+s[1]+'</button>').join('')+'</div>';
+ const body=S.sub==='class'?classV(t,ms,st):S.sub==='mano'?manoV(t,ms,st):S.sub==='ind'?indV(t,ms,st):jogosV(t,ms,ro);
+ return head+nav+body}
+
+function mrow(m,t,ro){
+ const done=m.sa!=null,ed=S.edit===m.id;
+ const sc=done?'<span class="'+(m.sa>m.sb?'w':'')+'">'+m.sa+'</span> – <span class="'+(m.sb>m.sa?'w':'')+'">'+m.sb+'</span>':'';
+ let h='<div class="match" data-m="'+esc(m.id)+'"><div class="mn">'+m.n+'</div><div class="vs">'+esc(nm(m.a))+' × '+esc(nm(m.b))+'<small>Rodada '+m.r+'</small></div><div>'+(done?'<span class="sc">'+sc+'</span>':'')+(ro||!S.canEdit?'':' <button class="'+(done?'ghost':'pri')+'" data-a="edit" data-id="'+esc(m.id)+'">'+(done?'Editar':'Lançar')+'</button>')+'</div>';
+ if(ed){const d=S.draft[m.id]||{a:done?m.sa:'',b:done?m.sb:''};
+  h+='<form class="form" data-id="'+esc(m.id)+'"><label>'+esc(nm(m.a))+'<input type="number" inputmode="numeric" min="0" max="99" name="a" value="'+esc(d.a)+'"></label><span class="x2">×</span><label>'+esc(nm(m.b))+'<input type="number" inputmode="numeric" min="0" max="99" name="b" value="'+esc(d.b)+'"></label>'+
+  (d.warn?'<div class="warn">Esse placar não fecha um '+(t.sport==='squash'?'game até 11':'set')+'. Toque em Salvar de novo para confirmar.</div>':'')+
+  '<div class="acts"><button class="pri" type="submit">Salvar</button><button class="sec" type="button" data-a="cancel">Cancelar</button>'+(done?'<span class="sp"></span><button class="ghost" type="button" data-a="clear" data-id="'+esc(m.id)+'">Apagar placar</button>':'')+'</div></form>'}
+ return h+'</div>'}
+
+function jogosV(t,ms,ro){
+ const pend=ms.filter(m=>m.sa==null),done=ms.filter(m=>m.sa!=null).sort((a,b)=>(b.at||0)-(a.at||0)||b.n-a.n);
+ let h='<div class="card"><h2 style="margin-top:0">Próximos jogos</h2>'+(pend.length?pend.map(m=>mrow(m,t,ro)).join(''):'<div class="empty">Todos os jogos foram lançados.</div>');
+ if(!ro&&!S.canEdit)h+='<p class="note">Para lançar placares, toque em <b>Entrar</b> no topo.</p>';
+ if(!ro&&S.canEdit)h+='<div class="row" style="margin-top:12px"><button class="sec" data-a="round">Sortear mais uma rodada</button><button class="sec" data-a="who">Jogadores ('+t.players.length+')</button><span class="sp"></span><button class="ghost" data-a="close">Encerrar torneio</button></div>';
+ h+='</div>';
+ if(done.length)h+='<div class="card"><h2 style="margin-top:0">Jogos realizados</h2>'+done.map(m=>mrow(m,t,ro)).join('')+'</div>';
+ if(ro&&S.canEdit)h+='<div class="row"><button class="sec" data-a="reopen">Reabrir torneio</button><span class="sp"></span><button class="ghost" data-a="del">Excluir torneio</button></div>';
+ return h}
+
+function classV(t,ms,st){
+ const u=SPORT[t.sport].u,R=t.rounds||Math.max(0,...ms.map(m=>m.r));
+ let h='<div class="card"><h2 style="margin-top:0">Geral</h2><table><thead><tr><th>#</th><th class="l">Jogador</th><th>J</th><th>V</th><th>D</th><th>Saldo</th><th>Pts</th></tr></thead><tbody>'+
+ st.map((r,i)=>'<tr'+(i===0&&r.j?' class="top"':'')+'><td>'+(i+1)+'º</td><td class="l b"><span style="display:inline-flex;align-items:center;gap:8px">'+av(r.id,28)+esc(nm(r.id))+'</span></td><td>'+r.j+'</td><td>'+r.v+'</td><td>'+r.d+'</td><td class="'+(r.s>0?'w':r.s<0?'x':'')+'">'+(r.s>0?'+':'')+r.s+'</td><td class="b">'+r.v+'</td></tr>').join('')+'</tbody></table><p class="note">Vitória vale 1 ponto. Desempate: saldo de '+u+', confronto direto, '+u+' feitos.</p></div>';
+ if(R>0){const pr={};t.players.forEach(p=>pr[p]=Array(R).fill(0));ms.forEach(m=>{if(m.sa!=null){const w=m.sa>m.sb?m.a:m.b;if(pr[w])pr[w][m.r-1]++}});
+  h+='<div class="card"><h2 style="margin-top:0">Pontos por rodada</h2><div class="scroll"><table><thead><tr><th class="l">Jogador</th>'+Array.from({length:R},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+
+  st.map(r=>'<tr><td class="l b">'+esc(nm(r.id))+'</td>'+pr[r.id].map(x=>'<td>'+x+'</td>').join('')+'<td class="b">'+r.v+'</td></tr>').join('')+'</tbody></table></div></div>'}
+ return h}
+
+function manoV(t,ms,st){
+ const ids=st.map(r=>r.id),W={},P={};ids.forEach(a=>{W[a]={};P[a]={};ids.forEach(b=>{W[a][b]=0;P[a][b]=0})});
+ ms.forEach(m=>{if(m.sa==null||!W[m.a]||!W[m.b])return;W[m.sa>m.sb?m.a:m.b][m.sa>m.sb?m.b:m.a]++;P[m.a][m.b]+=m.sa;P[m.b][m.a]+=m.sb});
+ let h='<div class="card"><h2 style="margin-top:0">Vitórias</h2><p class="mut" style="margin-top:0">Linha contra coluna.</p><div class="scroll"><table><thead><tr><th></th>'+ids.map(i=>'<th>'+esc(nm(i))+'</th>').join('')+'</tr></thead><tbody>'+
+ ids.map(a=>'<tr><td class="l b">'+esc(nm(a))+'</td>'+ids.map(b=>{if(a===b)return '<td class="mut">–</td>';const x=W[a][b],y=W[b][a];return '<td class="'+(x>y?'w':x<y?'x':'')+'">'+(x+y?x+'-'+y:'·')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div></div>';
+ const pairs=[];ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>{if(W[a][b]+W[b][a])pairs.push([a,b])}));
+ if(pairs.length)h+='<div class="card"><h2 style="margin-top:0">Confrontos</h2><table><thead><tr><th class="l">Confronto</th><th>'+(t.sport==='squash'?'Pontos':'Games')+'</th><th>Resultado</th></tr></thead><tbody>'+
+ pairs.map(([a,b])=>{const x=W[a][b],y=W[b][a];return '<tr><td class="l">'+esc(nm(a))+' × '+esc(nm(b))+'</td><td>'+P[a][b]+'-'+P[b][a]+'</td><td>'+(x===y?'Empate '+x+'-'+y:esc(nm(x>y?a:b))+' '+Math.max(x,y)+'-'+Math.min(x,y))+'</td></tr>'}).join('')+'</tbody></table></div>';
+ return h}
+
+function indV(t,ms,st){
+ const R=t.rounds||Math.max(0,...ms.map(m=>m.r)),u=SPORT[t.sport].u;
+ return st.map((r,i)=>{const opp=st.filter(o=>o.id!==r.id);
+  const rows=opp.map(o=>{let v=0,d=0;const cells=Array.from({length:R},(_,k)=>ms.filter(m=>m.r===k+1&&m.sa!=null&&((m.a===r.id&&m.b===o.id)||(m.b===r.id&&m.a===o.id))).map(m=>{const me=m.a===r.id?m.sa:m.sb,ot=m.a===r.id?m.sb:m.sa;me>ot?v++:d++;return '<span class="'+(me>ot?'w':'x')+'">'+me+'-'+ot+'</span>'}).join(' · '));
+   return '<tr><td class="l">'+esc(nm(o.id))+'</td>'+cells.map(c=>'<td>'+(c||'<span class="mut">–</span>')+'</td>').join('')+'<td class="b">'+v+'-'+d+'</td></tr>'}).join('');
+  return '<div class="card"><h3 style="margin-top:0">'+(i+1)+'º '+esc(nm(r.id))+' <span class="mut">· '+r.v+'V '+r.d+'D · saldo '+(r.s>0?'+':'')+r.s+' '+u+'</span></h3><div class="scroll"><table><thead><tr><th class="l">Adversário</th>'+Array.from({length:R},(_,k)=>'<th>R'+(k+1)+'</th>').join('')+'<th>V-D</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}).join('')}
+
+function histView(){
+ if(S.open){const t=tour(S.open);if(t)return '<div class="row" style="margin-bottom:12px"><button class="sec" data-a="back">← Histórico</button></div>'+tourView(t,true);S.open=null}
+ const f=S.hsport,closed=S.tours.filter(t=>t.status==='encerrado'&&(f==='all'||t.sport===f)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const chips='<div class="sub">'+[['all','Todos'],['squash','Squash'],['tenis','Tênis']].map(c=>'<button data-a="hs" data-s="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>').join('')+'</div>';
+ if(!closed.length)return chips+'<div class="card empty">Nenhum torneio encerrado'+(f==='all'?'':' de '+SPORT[f].n.toLowerCase())+' ainda.</div>';
+ let h=chips;
+ h+=closed.map(t=>{const st=stand(t,tm(t.id));return '<div class="card hcard" data-a="openh" data-id="'+esc(t.id)+'" role="button" tabindex="0"><span class="tag '+t.sport+'">'+SPORT[t.sport].n+'</span><div><div class="b" style="font-weight:700">'+esc(t.name)+'</div><div class="mut">'+br(t.date)+' · '+st.slice(0,3).map((r,i)=>['🥇','🥈','🥉'][i]+' '+esc(nm(r.id))).join('  ')+'</div></div><span class="mut">›</span></div>'}).join('');
+ return h}
+
+const unit=(sp,n)=>sp==='squash'?(n===1?'game':'games'):(n===1?'set':'sets');
+const fmtName=(sp,n)=>n===1?'1 '+unit(sp,1):'Melhor de '+n;
+function x1View(){
+ const f=S.x1,sp=f.sp,opt=v=>'<option value="">Escolher</option>'+S.players.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===v?' selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const U=sp==='squash'?'Game':'Set';
+ let h=!S.canEdit?'<div class="card empty">Para lançar um X1, toque em <b>Entrar</b> no topo.</div>':'<div class="card"><h2 style="margin-top:0">Nova partida X1</h2><form class="xf" id="xf">'+
+ '<div class="chips">'+['squash','tenis'].map(k=>'<label class="chip"><input type="radio" name="xsp" value="'+k+'"'+(sp===k?' checked':'')+'> '+SPORT[k].n+'</label>').join('')+'</div>'+
+ '<div class="two"><label>Jogador 1<select name="xa">'+opt(f.a)+'</select></label><label>Jogador 2<select name="xb">'+opt(f.b)+'</select></label></div>'+
+ '<div class="chips">'+BEST[sp].map(n=>'<label class="chip"><input type="radio" name="xbest" value="'+n+'"'+(f.best===n?' checked':'')+'> '+fmtName(sp,n)+'</label>').join('')+'</div>'+
+ '<div class="setrow"><span></span><b>'+esc(f.a?nm(f.a):'Jogador 1')+'</b><span></span><b>'+esc(f.b?nm(f.b):'Jogador 2')+'</b></div>'+
+ f.sets.map((st,i)=>'<div class="setrow"><span class="mut">'+U+' '+(i+1)+'</span><input type="number" inputmode="numeric" min="0" max="99" data-i="'+i+'" data-k="0" value="'+esc(st[0])+'" aria-label="'+U+' '+(i+1)+' jogador 1"><span class="mut">×</span><input type="number" inputmode="numeric" min="0" max="99" data-i="'+i+'" data-k="1" value="'+esc(st[1])+'" aria-label="'+U+' '+(i+1)+' jogador 2"></div>').join('')+
+ '<div class="row">'+(f.sets.length<f.best?'<button type="button" class="sec" data-a="xadd">+ '+U.toLowerCase()+'</button>':'')+(f.sets.length>1?'<button type="button" class="ghost" data-a="xrm">Tirar último</button>':'')+'</div>'+
+ (f.warn?'<div class="warn" style="color:var(--loss)">'+esc(f.warn)+' Toque em Salvar de novo para confirmar.</div>':'')+
+ '<div class="row"><button class="pri" type="submit">Salvar partida</button></div></form></div>';
+ const xf=S.xsport,list=S.xs.filter(x=>xf==='all'||x.sport===xf).sort((a,b)=>(b.at||0)-(a.at||0));
+ if(false)h+='';
+ h+='<div class="sub">'+[['all','Todos'],['squash','Squash'],['tenis','Tênis']].map(c=>'<button data-a="xs" data-s="'+c[0]+'" aria-pressed="'+(xf===c[0])+'">'+c[1]+'</button>').join('')+'</div>';
+ h+='<div class="card"><h2 style="margin-top:0">Partidas X1</h2>'+(list.length?list.map(x=>{const wa=x.wa>x.wb;return '<div class="xrow"><span class="tag '+x.sport+'">'+SPORT[x.sport].n+'</span><div class="vs"><span class="'+(wa?'w':'')+'">'+esc(nm(x.a))+'</span> × <span class="'+(!wa?'w':'')+'">'+esc(nm(x.b))+'</span><small>'+br(x.date)+' · '+fmtName(x.sport,x.best||x.sets.length)+' · '+x.sets.map(s=>s[0]+'-'+s[1]).join(', ')+'</small></div><div class="row"><span class="sc">'+x.wa+'-'+x.wb+'</span>'+(S.canEdit?'<button class="ghost" data-a="xdel" data-id="'+esc(x.id)+'" aria-label="Apagar partida">✕</button>':'')+'</div></div>'}).join(''):'<div class="empty">Nenhuma partida X1 ainda.</div>')+'</div>';
+ return h+x1Stats(xf,true)}
+function x1Stats(f,inX1){
+ const list=S.xs.filter(x=>f==='all'||x.sport===f);if(!list.length)return '';
+ const P={},pr={};list.forEach(x=>{[x.a,x.b].forEach(id=>P[id]=P[id]||{id,j:0,v:0,d:0,sp:0,sc:0});const A=P[x.a],B=P[x.b];A.j++;B.j++;A.sp+=x.wa;A.sc+=x.wb;B.sp+=x.wb;B.sc+=x.wa;const w=x.wa>x.wb;if(w){A.v++;B.d++}else{B.v++;A.d++}
+  const k=[x.a,x.b].sort().join('|');const q=pr[k]||(pr[k]={a:k.split('|')[0],b:k.split('|')[1],va:0,vb:0});((w?x.a:x.b)===q.a)?q.va++:q.vb++});
+ const rows=Object.values(P).sort((a,b)=>b.v-a.v||(b.sp-b.sc)-(a.sp-a.sc));
+ return (inX1?'':'<h2>X1</h2>')+'<div class="card"><h2 style="margin-top:0">Retrospecto X1</h2><table><thead><tr><th class="l">Jogador</th><th>J</th><th>V</th><th>D</th><th>Sets/games</th></tr></thead><tbody>'+rows.map(r=>'<tr><td class="l b">'+esc(nm(r.id))+'</td><td>'+r.j+'</td><td>'+r.v+'</td><td>'+r.d+'</td><td>'+r.sp+'-'+r.sc+'</td></tr>').join('')+'</tbody></table>'+
+ '<h3>Confrontos</h3><table><tbody>'+Object.values(pr).map(q=>'<tr><td class="l">'+esc(nm(q.a))+' × '+esc(nm(q.b))+'</td><td class="b">'+q.va+'-'+q.vb+'</td><td>'+(q.va===q.vb?'Empate':esc(nm(q.va>q.vb?q.a:q.b)))+'</td></tr>').join('')+'</tbody></table></div>'}
+const RULES=`<div class="rules">
+<div class="card"><h2>Squash</h2>
+<p class="mut" style="margin-top:0">O guia completo para quem está começando. As medidas seguem a quadra oficial.</p>
+
+<h3>A quadra</h3>
+<div class="two" style="align-items:start">
+<svg viewBox="0 0 160 200" role="img" aria-label="Parede da frente com linha de fora, linha de saque e lata" style="width:100%;color:var(--ink)">
+<rect x="10" y="10" width="140" height="150" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="10" y1="30" x2="150" y2="30" stroke="var(--acc)" stroke-width="3"/><text x="80" y="24" font-size="10" text-anchor="middle" fill="currentColor">linha de fora · 4,57 m</text>
+<line x1="10" y1="104" x2="150" y2="104" stroke="var(--acc)" stroke-width="3"/><text x="80" y="98" font-size="10" text-anchor="middle" fill="currentColor">linha de saque · 1,78 m</text>
+<rect x="10" y="143" width="140" height="17" fill="var(--acc)" opacity=".85"/><text x="80" y="155" font-size="10" text-anchor="middle" fill="#fff">lata · 0,48 m</text>
+<text x="80" y="185" font-size="11" text-anchor="middle" fill="currentColor" font-weight="700">Parede da frente</text></svg>
+<svg viewBox="0 0 160 200" role="img" aria-label="Chão da quadra com linha curta, linha do meio, quadrados de saque e o T" style="width:100%;color:var(--ink)">
+<rect x="20" y="10" width="120" height="170" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="80" y="22" font-size="9" text-anchor="middle" fill="currentColor">parede da frente</text>
+<line x1="20" y1="104" x2="140" y2="104" stroke="var(--acc)" stroke-width="3"/><text x="80" y="98" font-size="9" text-anchor="middle" fill="currentColor">linha curta</text>
+<line x1="80" y1="104" x2="80" y2="180" stroke="var(--acc)" stroke-width="3"/>
+<rect x="20" y="104" width="28" height="28" fill="var(--acc)" opacity=".25" stroke="var(--acc)" stroke-width="2"/><rect x="112" y="104" width="28" height="28" fill="var(--acc)" opacity=".25" stroke="var(--acc)" stroke-width="2"/>
+<circle cx="80" cy="104" r="5" fill="var(--acc)"/><text x="88" y="120" font-size="10" fill="currentColor" font-weight="700">T</text>
+<text x="80" y="194" font-size="11" text-anchor="middle" fill="currentColor" font-weight="700">Chão (visto de cima)</text></svg>
+</div>
+<ul>
+<li>A quadra tem 9,75 m de comprimento e 6,4 m de largura, com paredes em volta.</li>
+<li><b>Parede da frente:</b> a bola precisa bater entre a lata, embaixo, e a linha de fora, em cima.</li>
+<li><b>Paredes laterais e do fundo:</b> também têm linha de fora. A linha lateral desce da frente para o fundo, e a do fundo fica a 2,13 m de altura.</li>
+<li><b>Chão:</b> a linha curta divide a quadra. Atrás dela ficam a linha do meio e os dois quadrados de saque. O cruzamento da linha curta com a linha do meio é o <b>T</b>.</li>
+<li><b>Bola na linha é fora</b>, em qualquer parede. No chão, a linha só conta no saque.</li></ul>
+
+<h3>Bola e aquecimento</h3><ul>
+<li>A cor do ponto diz quanto a bola quica. Azul ou vermelha quicam mais e são boas para iniciante. Um ponto amarelo é intermediária. Dois pontos amarelos é a bola de competição, que quica pouco e só funciona bem quente.</li>
+<li>Antes do jogo, aqueçam a bola por uns 5 minutos, metade do tempo com cada um batendo do seu lado.</li></ul>
+
+<h3>Placar</h3><ul>
+<li>Todo rali vale ponto, para quem sacou ou para quem recebeu.</li>
+<li>O game vai até 11. Em 10-10, quem abrir 2 pontos de vantagem vence (12-10, 13-11…).</li>
+<li>A partida pode ser 1 game, melhor de 3 (vence quem fizer 2) ou melhor de 5 (vence quem fizer 3).</li>
+<li>O placar é cantado pelo sacador, com os pontos dele primeiro. Exemplo: "5-3".</li>
+<li>O intervalo entre games é curto, de até 90 segundos.</li></ul>
+
+<h3>Saque</h3><ul>
+<li>Um sorteio decide quem saca primeiro (rodar a raquete serve). Nos games seguintes, saca primeiro quem ganhou o game anterior.</li>
+<li>Quem ganha o rali saca o próximo ponto.</li>
+<li>Quem recupera o saque escolhe de qual quadrado sacar. A cada ponto ganho sacando, troca de quadrado.</li>
+<li>Pelo menos um pé fica totalmente dentro do quadrado de saque, sem pisar na linha.</li>
+<li>A bola é solta da mão e batida antes de tocar o chão. Bate direto na parede da frente, entre a linha de saque e a linha de fora, e cai no quarto de quadra do outro lado, atrás da linha curta.</li>
+<li>Depois de bater na frente, a bola pode tocar a lateral ou o fundo antes de cair. Quem recebe pode devolver de voleio, sem esperar o quique.</li>
+<li><b>Só existe uma tentativa de saque.</b> Saque errado é ponto de quem recebe.</li></ul>
+
+<h3>Quando o saque é falta</h3><ul>
+<li>O pé está fora do quadrado ou em cima da linha.</li>
+<li>A bola bate na linha de saque ou abaixo dela, ou na linha de fora ou acima dela.</li>
+<li>A bola toca a lateral antes da parede da frente.</li>
+<li>A bola cai na linha curta, na linha do meio ou fora do quarto de quadra certo.</li>
+<li>O sacador erra a bola, bate duas vezes ou é atingido pela própria bola.</li></ul>
+
+<h3>Rali</h3><ul>
+<li>Os jogadores batem um de cada vez.</li>
+<li>A bola pode quicar no máximo uma vez no chão antes de ser rebatida. Também pode ser rebatida no ar.</li>
+<li>Ela precisa chegar à parede da frente, direto ou depois de bater nas laterais e no fundo, sem tocar o chão no caminho.</li>
+<li>Quem bate a bola na lata, abaixo dela ou fora das linhas perde o ponto.</li>
+<li>Também perde o ponto quem deixa a bola quicar duas vezes, bate duas vezes, conduz a bola na raquete ou é atingido pela bola que acabou de bater.</li></ul>
+
+<h3>Interferência: let e stroke</h3>
+<p style="margin:0 0 6px">Depois de bater, você tem que sair do caminho. Quem vai bater tem direito a:</p><ul>
+<li>ver a bola;</li>
+<li>um caminho livre até ela;</li>
+<li>espaço para o movimento da raquete;</li>
+<li>bater em qualquer parte da parede da frente.</li></ul>
+<p style="margin:8px 0 6px">Quando o adversário tira algum desses direitos, quem ia bater para e pede let. Depois, os dois decidem:</p><ul>
+<li><b>Stroke (ponto para quem ia bater):</b> o adversário não deu espaço, você chegaria na bola e teria uma boa jogada, ou ele estava na linha direta da sua bola até a parede da frente.</li>
+<li><b>Let (repete o ponto):</b> houve interferência, mas o adversário tentou sair, ou não dá para saber se você teria chegado na bola.</li>
+<li><b>Sem let (ponto do adversário):</b> você não chegaria na bola, não tentou chegar, ou exagerou a interferência para ganhar o ponto.</li>
+<li>Também é let quando a bola quebra, quando algo cai na quadra ou quando alguém não estava pronto para receber o saque.</li></ul>
+
+<h3>Bola que acerta alguém</h3><ul>
+<li>Se a bola que você bateu acerta o adversário e ia direto para a parede da frente, o ponto é seu (stroke).</li>
+<li>Se ela ia bater na lateral antes de chegar à frente, repete o ponto (let).</li>
+<li>Se ela não chegaria à parede da frente, o ponto é do adversário.</li>
+<li><b>Girar com a bola:</b> se você der a volta acompanhando a bola e ela acertar o adversário, o ponto é dele. Antes de girar, veja onde ele está. Na dúvida, pare e peça let.</li></ul>
+
+<h3>Segurança</h3><ul>
+<li>Use óculos de proteção. A bola é pequena e rápida.</li>
+<li>Se o adversário estiver no caminho do seu golpe, não bata. Pare e peça let.</li>
+<li>Controle o movimento da raquete e evite girar o corpo com o braço esticado.</li>
+<li>Use tênis de sola clara, que não marca o chão.</li></ul>
+
+<h3>Dicas para quem está começando</h3><ul>
+<li><b>Volte para o T:</b> depois de cada batida, volte para o centro da quadra. De lá você chega em qualquer bola.</li>
+<li><b>Jogue no fundo:</b> mandar a bola para os cantos do fundo tira o adversário do T.</li>
+<li><b>Use as paredes:</b> bola paralela, junto à lateral, é a mais difícil de devolver.</li>
+<li><b>Saque alto:</b> mirar alto na parede da frente, para a bola cair perto do fundo, é o saque mais seguro.</li>
+<li><b>Deixe a bola descer:</b> esperar a bola sair do canto do fundo dá mais tempo de bater.</li></ul></div>
+
+<div class="card"><h2>Tênis</h2>
+<h3>Placar</h3><ul>
+<li>A contagem dos pontos é 0, 15, 30, 40 e game.</li>
+<li>Em 40-40 (iguais), é preciso ganhar 2 pontos seguidos: vantagem e game. Se combinarem antes, dá para jogar com ponto decisivo em vez de vantagem.</li>
+<li>Vence o set quem fizer 6 games com 2 de vantagem. Em 5-5, joga-se até 7-5.</li>
+<li>Em 6-6, tem tie-break: vence quem fizer 7 pontos com 2 de vantagem, e o set fica 7-6.</li>
+<li>A partida pode ser 1 set ou melhor de 3. No 3º set, se combinarem antes, dá para jogar um super tie-break até 10 pontos.</li></ul>
+<h3>Saque</h3><ul>
+<li>Quem saca fica atrás da linha de base, entre a marca central e a lateral, e saca na diagonal, para dentro da área de saque.</li>
+<li>São 2 tentativas. Duas faltas seguidas são dupla falta, e o ponto é de quem recebe.</li>
+<li>Se a bola bater na rede e cair dentro da área certa, é let e a tentativa se repete.</li>
+<li>O primeiro saque do game é do lado direito, e o lado alterna a cada ponto. Quem saca muda a cada game.</li>
+<li>No tie-break, o primeiro ponto tem 1 saque e depois são 2 para cada jogador. Troca-se de lado a cada 6 pontos.</li></ul>
+<h3>Jogo</h3><ul>
+<li>A bola pode quicar no máximo uma vez. Vale voleio, menos na devolução do saque.</li>
+<li>Bola na linha é boa.</li>
+<li>Perde o ponto quem tocar a rede ou passar a raquete para o outro lado antes de bater na bola.</li>
+<li>Troca-se de lado depois do 1º game e, a partir daí, a cada 2 games (nos games ímpares: 1, 3, 5…).</li>
+<li>Sem árbitro, cada um marca as bolas do seu lado. Na dúvida, a bola é boa.</li></ul></div>
+
+<div class="card"><h2>Regras do app</h2><ul>
+<li><b>Torneios:</b> todos contra todos. Cada vitória vale 1 ponto. O desempate é pelo saldo de pontos (squash) ou de games (tênis), depois pelo confronto direto e depois pelos pontos ou games feitos.</li>
+<li><b>X1:</b> vence quem ganhar mais sets ou games. O X1 não entra na pontuação dos torneios e tem um retrospecto próprio.</li></ul></div>
+</div>`;
+
+const PAL=['#0a7aff','#1e9e52','#ff9f0a','#af52de','#32ade6','#5e5ce6','#a2845e','#30b0c7'];
+const AVS={"du": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"gdu\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#5aa8ff\"/><stop offset=\"1\" stop-color=\"#0a5fd6\"/><\/radialGradient><clipPath id=\"cdu\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#cdu)\"><rect width=\"200\" height=\"200\" fill=\"url(#gdu)\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#d9a07f\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#f6f6f2\"/><path d=\"M82 150 L100 168 L92 176 L74 158Z\" fill=\"#e6e6e0\"/><path d=\"M118 150 L100 168 L108 176 L126 158Z\" fill=\"#e6e6e0\"/><path d=\"M100 168 v30\" stroke=\"#d6d6cf\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"182\" r=\"2\" fill=\"#cfcfc6\"/><ellipse cx=\"58\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f2c4a4\"/><ellipse cx=\"142\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f2c4a4\"/><ellipse cx=\"59\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#d9a07f\" opacity=\".5\"/><ellipse cx=\"141\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#d9a07f\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"44\" ry=\"50\" fill=\"#f2c4a4\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#4f8f8d\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#d9a07f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#4f8f8d\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#d9a07f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#6a3f22\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#6a3f22\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#d9a07f\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80 118 Q100 142 120 118 Q100 124 80 118Z\" fill=\"#6b2323\"/><path d=\"M83 119.5 Q100 125 117 119.5 L115 124 Q100 128 85 124Z\" fill=\"#fff\"/><path d=\"M90 132 Q100 136 110 132 Q100 130 90 132Z\" fill=\"#e0736b\"/><path d=\"M55 96 C46 56 72 26 108 28 C142 30 158 58 147 94 C145 76 136 64 122 60 C108 54 86 54 74 62 C64 68 58 80 55 96Z\" fill=\"#7a4a28\"/><path d=\"M64 66 C76 30 128 26 146 56 C132 42 106 40 88 50 C78 54 70 60 64 66Z\" fill=\"#9a6034\"/><path d=\"M92 40 C108 32 126 36 136 46\" stroke=\"#b27a48\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><\/g><\/svg>", "macaco": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"gmacaco\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#7fd6f5\"/><stop offset=\"1\" stop-color=\"#1f8fc0\"/><\/radialGradient><clipPath id=\"cmacaco\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#cmacaco)\"><rect width=\"200\" height=\"200\" fill=\"url(#gmacaco)\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#b37a52\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#bcd4e2\"/><g opacity=\".9\"><rect x=\"34\" y=\"168\" width=\"22\" height=\"16\" fill=\"#e7d2b2\"/><rect x=\"60\" y=\"184\" width=\"18\" height=\"16\" fill=\"#7ea7c6\"/><rect x=\"120\" y=\"166\" width=\"20\" height=\"18\" fill=\"#7ea7c6\"/><rect x=\"146\" y=\"184\" width=\"20\" height=\"16\" fill=\"#e7d2b2\"/><rect x=\"96\" y=\"190\" width=\"16\" height=\"12\" fill=\"#c98f74\"/><rect x=\"40\" y=\"190\" width=\"14\" height=\"10\" fill=\"#c98f74\"/><\/g><path d=\"M82 150 L100 172 L118 150\" stroke=\"#9fbfd2\" stroke-width=\"5\" fill=\"none\"/><ellipse cx=\"57\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#d39a72\"/><ellipse cx=\"143\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#d39a72\"/><ellipse cx=\"58\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#b37a52\" opacity=\".5\"/><ellipse cx=\"142\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#b37a52\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"45\" ry=\"51\" fill=\"#d39a72\"/><path d=\"M56 96 C56 142 80 152 100 152 C120 152 144 142 144 96 C140 116 130 124 120 124 C110 118 90 118 80 124 C70 124 60 116 56 96Z\" fill=\"#2a2321\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#3b2414\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#b37a52\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#3b2414\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#b37a52\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#1d1918\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#1d1918\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#b37a52\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80 118 Q100 142 120 118 Q100 124 80 118Z\" fill=\"#5a1d1d\"/><path d=\"M83 119.5 Q100 125 117 119.5 L115 124 Q100 128 85 124Z\" fill=\"#fff\"/><path d=\"M80 116 C88 108 112 108 120 116 C112 113 88 113 80 116Z\" fill=\"#231c1a\"/><path d=\"M54 92 C44 54 66 24 100 24 C136 24 158 52 148 92 C146 76 140 66 130 62 C122 52 110 56 100 50 C90 56 78 52 70 62 C62 68 57 78 54 92Z\" fill=\"#1d1918\"/><circle cx=\"72\" cy=\"40\" r=\"12\" fill=\"#1d1918\"/><circle cx=\"96\" cy=\"28\" r=\"13\" fill=\"#1d1918\"/><circle cx=\"122\" cy=\"32\" r=\"12\" fill=\"#1d1918\"/><circle cx=\"140\" cy=\"48\" r=\"10\" fill=\"#1d1918\"/><circle cx=\"60\" cy=\"58\" r=\"9\" fill=\"#1d1918\"/><path d=\"M84 46 C92 40 104 42 110 48\" stroke=\"#3a3332\" stroke-width=\"3\" fill=\"none\"/><\/g><\/svg>", "lipe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"glipe\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#a6a4ff\"/><stop offset=\"1\" stop-color=\"#4b48d6\"/><\/radialGradient><clipPath id=\"clipe\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#clipe)\"><rect width=\"200\" height=\"200\" fill=\"url(#glipe)\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#dca587\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#dccbb2\"/><path d=\"M82 150 L100 166 L90 176 L76 156Z\" fill=\"#cdb99d\"/><path d=\"M118 150 L100 166 L110 176 L124 156Z\" fill=\"#cdb99d\"/><path d=\"M100 166 v40\" stroke=\"#bfa98b\" stroke-width=\"2\"/><ellipse cx=\"56\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f3cbad\"/><ellipse cx=\"144\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f3cbad\"/><ellipse cx=\"57\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#dca587\" opacity=\".5\"/><ellipse cx=\"143\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#dca587\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"46\" ry=\"49\" fill=\"#f3cbad\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".4\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".4\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#4a3424\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#dca587\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#4a3424\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#dca587\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#3b2a20\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#3b2a20\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#dca587\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80 118 Q100 142 120 118 Q100 124 80 118Z\" fill=\"#6b2323\"/><path d=\"M83 119.5 Q100 125 117 119.5 L115 124 Q100 128 85 124Z\" fill=\"#fff\"/><path d=\"M90 132 Q100 136 110 132 Q100 130 90 132Z\" fill=\"#e0736b\"/><path d=\"M55 88 C52 50 78 32 104 32 C132 32 150 52 146 88 C142 68 128 58 110 58 L98 48 C86 56 66 62 55 88Z\" fill=\"#3b2a20\"/><path d=\"M98 48 C104 40 120 40 132 48\" stroke=\"#5a4232\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><g transform=\"translate(64 170)\"><path d=\"M-22 -10 L-12 -34 L-4 -12Z\" fill=\"#c49a6c\"/><path d=\"M22 -10 L12 -34 L4 -12Z\" fill=\"#c49a6c\"/><path d=\"M-17 -14 L-12 -28 L-7 -13Z\" fill=\"#e9b9a0\"/><path d=\"M17 -14 L12 -28 L7 -13Z\" fill=\"#e9b9a0\"/><ellipse cx=\"0\" cy=\"2\" rx=\"22\" ry=\"20\" fill=\"#c9a274\"/><ellipse cx=\"0\" cy=\"12\" rx=\"10\" ry=\"8\" fill=\"#e6cfae\"/><circle cx=\"-8\" cy=\"-2\" r=\"4.5\" fill=\"#1b1410\"/><circle cx=\"8\" cy=\"-2\" r=\"4.5\" fill=\"#1b1410\"/><circle cx=\"-6.6\" cy=\"-3.4\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"9.4\" cy=\"-3.4\" r=\"1.3\" fill=\"#fff\"/><ellipse cx=\"0\" cy=\"8\" rx=\"3.5\" ry=\"2.6\" fill=\"#1b1410\"/><\/g><\/g><\/svg>", "boy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"gboy\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#ffc766\"/><stop offset=\"1\" stop-color=\"#e98a00\"/><\/radialGradient><clipPath id=\"cboy\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#cboy)\"><rect width=\"200\" height=\"200\" fill=\"url(#gboy)\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#dca08a\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#20252f\"/><path d=\"M84 150 L100 186 L116 150 Z\" fill=\"#fbfbfb\"/><path d=\"M84 150 L100 186 L86 172 L76 156Z\" fill=\"#20252f\" opacity=\".85\"/><path d=\"M116 150 L100 186 L114 172 L124 156Z\" fill=\"#20252f\" opacity=\".85\"/><circle cx=\"138\" cy=\"172\" r=\"4\" fill=\"#fff\"/><circle cx=\"144\" cy=\"168\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"141\" cy=\"177\" r=\"3\" fill=\"#fff\"/><circle cx=\"146\" cy=\"175\" r=\"2.6\" fill=\"#f3f3e6\"/><path d=\"M140 180 l-3 10\" stroke=\"#6b8f4e\" stroke-width=\"2\"/><ellipse cx=\"58\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f4ccb4\"/><ellipse cx=\"142\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f4ccb4\"/><ellipse cx=\"59\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#dca08a\" opacity=\".5\"/><ellipse cx=\"141\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#dca08a\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"44\" ry=\"50\" fill=\"#f4ccb4\"/><path d=\"M57 98 C57 144 80 152 100 152 C120 152 143 144 143 98 C139 118 130 126 120 126 C110 120 90 120 80 126 C70 126 61 118 57 98Z\" fill=\"#a9582a\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#5f7f86\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#dca08a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#5f7f86\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#dca08a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#a85a26\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#a85a26\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#dca08a\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M78 118 Q100 146 122 118 Q100 124 78 118Z\" fill=\"#5a1d1d\"/><path d=\"M81 119.5 Q100 125 119 119.5 L117 125 Q100 129 83 125Z\" fill=\"#fff\"/><path d=\"M80 116 C88 109 112 109 120 116 C112 113 88 113 80 116Z\" fill=\"#9a4f25\"/><path d=\"M58 86 C55 50 80 34 104 34 C128 34 147 52 144 84 C138 64 122 56 104 56 C86 56 66 64 58 86Z\" fill=\"#b5622a\"/><path d=\"M70 58 C84 44 116 42 134 56\" stroke=\"#cf7a3c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><\/g><\/svg>", "dezam": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"gdezam\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#d59cf0\"/><stop offset=\"1\" stop-color=\"#8a35b8\"/><\/radialGradient><clipPath id=\"cdezam\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#cdezam)\"><rect width=\"200\" height=\"200\" fill=\"url(#gdezam)\"/><path d=\"M50 116 C36 86 46 38 100 32 C154 38 164 86 150 116 C146 100 140 92 100 92 C60 92 54 100 50 116Z\" fill=\"#4a3426\"/><circle cx=\"52\" cy=\"104\" r=\"11\" fill=\"#4a3426\"/><circle cx=\"148\" cy=\"104\" r=\"11\" fill=\"#4a3426\"/><circle cx=\"50\" cy=\"86\" r=\"12\" fill=\"#4a3426\"/><circle cx=\"150\" cy=\"86\" r=\"12\" fill=\"#4a3426\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#bd8462\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#169e93\"/><clipPath id=\"zz\"><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\"/><\/clipPath><g clip-path=\"url(#zz)\"><path d=\"M10 176 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 v14 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12Z\" fill=\"#e23b2e\"/><path d=\"M10 190 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 v8 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12Z\" fill=\"#f6c21a\"/><path d=\"M10 198 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 v8 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12Z\" fill=\"#141414\"/><\/g><path d=\"M82 150 Q100 164 118 150\" stroke=\"#f6c21a\" stroke-width=\"6\" fill=\"none\"/><path d=\"M84 152 Q100 166 116 152\" stroke=\"#e23b2e\" stroke-width=\"3\" fill=\"none\"/><ellipse cx=\"59\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#dca582\"/><ellipse cx=\"141\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#dca582\"/><ellipse cx=\"60\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#bd8462\" opacity=\".5\"/><ellipse cx=\"140\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#bd8462\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"43\" ry=\"50\" fill=\"#dca582\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e9876f\" opacity=\".3\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#3e2a1c\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#bd8462\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#3e2a1c\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#bd8462\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#4a3426\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#4a3426\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#bd8462\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M76 116 Q100 150 124 116 Q100 124 76 116Z\" fill=\"#5a1d1d\"/><path d=\"M79 117.5 Q100 125 121 117.5 L119 125 Q100 130 81 125Z\" fill=\"#fff\"/><path d=\"M90 136 Q100 141 110 136 Q100 133 90 136Z\" fill=\"#e0736b\"/><path d=\"M52 100 C42 60 62 26 102 26 C142 26 162 60 150 100 C148 82 140 70 128 66 C122 60 112 62 106 56 C98 64 88 58 80 64 C66 66 56 80 52 100Z\" fill=\"#4a3426\"/><path d=\"M58 70 C54 56 62 44 72 40 M80 34 C90 26 104 26 112 30 M124 34 C136 38 146 50 146 64\" stroke=\"#6a4c38\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M70 62 C68 74 72 80 76 82 C76 74 80 68 86 64Z M96 58 C94 70 98 76 102 78 C102 70 106 64 112 62Z M118 62 C120 72 126 76 132 78 C130 70 128 66 124 62Z\" fill=\"#4a3426\"/><path d=\"M64 70 C70 60 76 62 80 66 M92 58 C98 52 104 54 108 58 M118 62 C124 58 132 62 134 68\" stroke=\"#3a281d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><\/g><\/svg>", "dila": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><defs><radialGradient id=\"gdila\" cx=\".35\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#6fdc9b\"/><stop offset=\"1\" stop-color=\"#14814a\"/><\/radialGradient><clipPath id=\"cdila\"><circle cx=\"100\" cy=\"100\" r=\"100\"/><\/clipPath><\/defs><g clip-path=\"url(#cdila)\"><rect width=\"200\" height=\"200\" fill=\"url(#gdila)\"/><path d=\"M86 128 h28 v30 h-28z\" fill=\"#d99a7c\"/><path d=\"M22 210 C26 166 58 150 100 150 C142 150 174 166 178 210Z\" fill=\"#1b1e26\"/><path d=\"M84 150 L100 186 L116 150 Z\" fill=\"#fbfbfb\"/><path d=\"M96 156 L104 156 L106 166 L100 192 L94 166Z\" fill=\"#22325a\"/><path d=\"M84 150 L100 186 L86 172 L76 156Z\" fill=\"#1b1e26\" opacity=\".85\"/><path d=\"M116 150 L100 186 L114 172 L124 156Z\" fill=\"#1b1e26\" opacity=\".85\"/><circle cx=\"138\" cy=\"172\" r=\"4\" fill=\"#fff\"/><circle cx=\"144\" cy=\"168\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"141\" cy=\"177\" r=\"3\" fill=\"#fff\"/><circle cx=\"146\" cy=\"175\" r=\"2.6\" fill=\"#f3f3e6\"/><path d=\"M140 180 l-3 10\" stroke=\"#6b8f4e\" stroke-width=\"2\"/><ellipse cx=\"56\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f2c0a4\"/><ellipse cx=\"144\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#f2c0a4\"/><ellipse cx=\"57\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#d99a7c\" opacity=\".5\"/><ellipse cx=\"143\" cy=\"98\" rx=\"4\" ry=\"6\" fill=\"#d99a7c\" opacity=\".5\"/><ellipse cx=\"100\" cy=\"92\" rx=\"46\" ry=\"50\" fill=\"#f2c0a4\"/><ellipse cx=\"76\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e5715b\" opacity=\".45\"/><ellipse cx=\"124\" cy=\"110\" rx=\"9\" ry=\"6\" fill=\"#e5715b\" opacity=\".45\"/><ellipse cx=\"84\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"84\" cy=\"92.5\" r=\"4\" fill=\"#4f6f8a\"/><circle cx=\"84\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"85.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M75 95 Q84 99 93 95\" stroke=\"#d99a7c\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"92\" rx=\"7.5\" ry=\"5.5\" fill=\"#fff\"/><circle cx=\"116\" cy=\"92.5\" r=\"4\" fill=\"#4f6f8a\"/><circle cx=\"116\" cy=\"92.5\" r=\"2\" fill=\"#111\"/><circle cx=\"117.4\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><path d=\"M107 95 Q116 99 125 95\" stroke=\"#d99a7c\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 80 Q84 74 93 79\" stroke=\"#5c3b24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 79 Q116 74 126 80\" stroke=\"#5c3b24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 92 Q95 108 101 111 Q105 112 107 109\" stroke=\"#d99a7c\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80 118 Q100 142 120 118 Q100 124 80 118Z\" fill=\"#6b2323\"/><path d=\"M83 119.5 Q100 125 117 119.5 L115 124 Q100 128 85 124Z\" fill=\"#fff\"/><path d=\"M90 132 Q100 136 110 132 Q100 130 90 132Z\" fill=\"#e0736b\"/><path d=\"M57 86 C54 50 80 34 106 34 C132 34 150 54 145 86 C140 68 128 58 110 60 C100 52 78 58 57 86Z\" fill=\"#5c3b24\"/><path d=\"M80 52 C96 40 122 40 138 56\" stroke=\"#7a5236\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><\/g><\/svg>"};
+const PHOTO={du:1,macaco:1,lipe:1,boy:1,dezam:1,dila:1};
+function av(id,sz){if(PHOTO[id])return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;overflow:hidden;background:var(--soft)"><img src="av/'+id+'.jpg" alt="" width="'+sz+'" height="'+sz+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>';if(AVS[id])return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;overflow:hidden;background:none">'+AVS[id].replace('<svg ','<svg width="100%" height="100%" ')+'</span>';const i=Math.max(0,S.players.findIndex(p=>p.id===id)),n=nm(id),c=PAL[i%PAL.length],lb=n.length<=3?n:n.slice(0,2);return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*(lb.length>2?.3:.38))+'px;background:linear-gradient(145deg,color-mix(in srgb,'+c+' 65%,#fff),'+c+')">'+esc(lb)+'</span>'}
+function rankData(f){
+ const g=[];S.matches.forEach(m=>{if(m.sa==null)return;const t=tour(m.t);if(!t||(f!=='all'&&t.sport!==f))return;g.push({a:m.a,b:m.b,wa:m.sa>m.sb,d:m.sa-m.sb,at:m.at||0,k:'t'})});
+ S.xs.forEach(x=>{if(f!=='all'&&x.sport!==f)return;g.push({a:x.a,b:x.b,wa:x.wa>x.wb,d:x.sets.reduce((q,v)=>q+v[0]-v[1],0),at:x.at||0,k:'x'})});
+ g.sort((p,q)=>p.at-q.at);const P={};const get=id=>P[id]||(P[id]={id,j:0,v:0,d:0,s:0,f:[],tj:0,xj:0,tit:0});
+ g.forEach(m=>{const A=get(m.a),B=get(m.b);A.j++;B.j++;A.s+=m.d;B.s-=m.d;A[m.k+'j']++;B[m.k+'j']++;if(m.wa){A.v++;B.d++;A.f.push(1);B.f.push(0)}else{B.v++;A.d++;B.f.push(1);A.f.push(0)}});
+ S.tours.filter(t=>t.status==='encerrado'&&(f==='all'||t.sport===f)).forEach(t=>{const st=stand(t,tm(t.id));if(st[0]&&st[0].j)get(st[0].id).tit++});
+ return Object.values(P).filter(r=>r.j).sort((a,b)=>b.v-a.v||b.v/b.j-a.v/a.j||b.s-a.s)}
+function rankView(){
+ const f=S.rsport,rows=rankData(f),pct=r=>Math.round(100*r.v/(r.j||1));
+ const chips='<div class="sub">'+[['all','Geral'],['squash','Squash'],['tenis','Tênis']].map(c=>'<button data-a="rs" data-s="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>').join('')+'</div>';
+ if(!rows.length)return chips+'<div class="card empty">Nenhum jogo lançado ainda.</div>';
+ const tot=rows.reduce((q,r)=>q+r.j,0)/2,xt=rows.reduce((q,r)=>q+r.xj,0)/2;
+ const top=[rows[1],rows[0],rows[2]],H=[86,118,64],L=['2º','1º','3º'];
+ let h=chips+'<div class="card"><div class="podium">'+top.map((r,i)=>r?'<div class="pd">'+(i===1?'<span style="font-size:22px" aria-hidden="true">👑</span>':'')+av(r.id,i===1?64:50)+'<b>'+esc(nm(r.id))+'</b><div class="bar" style="height:'+H[i]+'px'+(i===1?'':';opacity:.8')+'">'+r.v+'<small>'+L[i]+' · '+pct(r)+'%</small></div></div>':'<div></div>').join('')+'</div>'+
+ '<div class="stats"><div><b>'+tot+'</b><span>jogos</span></div><div><b>'+(tot-xt)+'</b><span>em torneios</span></div><div><b>'+xt+'</b><span>X1</span></div></div></div>';
+ h+='<div class="card"><h2 style="margin-top:0">Classificação</h2>'+rows.map((r,i)=>'<div class="rk"><div class="pos">'+(i+1)+'</div>'+av(r.id,42)+'<div><div class="nm">'+esc(nm(r.id))+(r.tit?' <span title="Títulos">'+'🏆'.repeat(Math.min(r.tit,3))+(r.tit>3?'×'+r.tit:'')+'</span>':'')+'</div><div class="det">'+r.v+'V '+r.d+'D · '+pct(r)+'% · saldo '+(r.s>0?'+':'')+r.s+'<span class="fm" aria-label="Últimos jogos">'+r.f.slice(-5).map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+'</span></div></div><div class="pts">'+r.v+'<small>pts</small></div></div>').join('')+
+ '<p class="note">Cada vitória vale 1 ponto, seja num jogo de torneio ou num X1. O desempate é pelo aproveitamento e depois pelo saldo de pontos ou games. As bolinhas mostram os últimos 5 jogos: verde é vitória. 🏆 são os títulos de torneio.</p></div>';
+ return h}
+
+function meDlg(){
+ if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.':'Este e-mail só pode ver. Peça ao Du para liberar a edição.')+'</p><div class="row"><button class="sec" data-a="out">Sair</button><button class="pri" data-a="x">Fechar</button></div>');return}
+ dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Use o e-mail liberado para lançar placares. Você recebe um código de 6 dígitos.</p><form id="lf"><input type="email" name="em" required autocomplete="email" placeholder="seu@email.com" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Enviar código</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
+function codeDlg(em){dialog('<h2 style="margin-top:0">Digite o código</h2><p class="mut" style="margin-top:0">Enviamos um código para '+esc(em)+'. Confira também o spam.</p><form id="cf" data-em="'+esc(em)+'"><input type="text" name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="000000" style="width:100%;font-size:24px;letter-spacing:6px;text-align:center"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
+
+function dialog(html){$('#dlgc').innerHTML=html;$('#dlg').style.display='flex'}
+function closeDlg(){$('#dlg').style.display='none'}
+function newDlg(){
+ const sp=S.view==='tenis'?'tenis':'squash';
+ dialog('<h2 style="margin-top:0">Novo torneio</h2><form id="nf"><div class="sub"><label class="chip"><input type="radio" name="sp" value="squash"'+(sp==='squash'?' checked':'')+'> Squash</label><label class="chip"><input type="radio" name="sp" value="tenis"'+(sp==='tenis'?' checked':'')+'> Tênis</label></div>'+
+ '<div class="row" style="margin:14px 0 6px"><b class="sp">Quem vai jogar?</b><button type="button" class="ghost" data-a="all">Marcar todos</button></div><div class="chips" id="pl">'+S.players.map(p=>'<label class="chip"><input type="checkbox" name="pl" value="'+esc(p.id)+'"> '+esc(p.name)+'</label>').join('')+'</div>'+
+ '<div class="row" style="margin-top:8px"><input type="text" id="np" placeholder="Novo jogador" class="sp"><button type="button" class="sec" data-a="addp">Adicionar</button></div>'+
+ '<p class="mut" style="margin:14px 0 6px">Formato de cada jogo</p><input type="text" name="fmt" id="nfmt" style="width:100%" value="'+esc(SPORT[sp].fmt)+'">'+
+ '<p class="note">A primeira rodada é sorteada ao criar. Depois dá para sortear mais rodadas.</p><div class="row" style="margin-top:12px"><button class="pri" type="submit">Criar e sortear</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='sub'){S.sub=b.dataset.s;S.edit=null;render()}
+ else if(a==='hs'){S.hsport=b.dataset.s;render()}
+ else if(a==='openh'){S.open=b.dataset.id;S.sub='class';render();scrollTo(0,0)}
+ else if(a==='back'){S.open=null;render()}
+ else if(a==='edit'){S.edit=S.edit===b.dataset.id?null:b.dataset.id;render();const i=document.querySelector('.form input');if(i)i.focus()}
+ else if(a==='cancel'){delete S.draft[S.edit];S.edit=null;document.activeElement.blur();render()}
+ else if(a==='clear'){const id=b.dataset.id;document.activeElement.blur();S.edit=null;await save(()=>S.db.doc('matches/'+id).update({sa:null,sb:null,at:null}),'Placar apagado')}
+ else if(a==='new')newDlg();
+ else if(a==='out'){closeDlg();await S.sb.auth.signOut();toast('Você saiu.')}
+ else if(a==='rs'){S.rsport=b.dataset.s;render()}
+ else if(a==='xs'){S.xsport=b.dataset.s;render()}
+ else if(a==='xadd'){document.activeElement.blur();if(S.x1.sets.length<S.x1.best)S.x1.sets.push(['','']);S.x1.warn=false;render()}
+ else if(a==='xrm'){document.activeElement.blur();if(S.x1.sets.length>1)S.x1.sets.pop();S.x1.warn=false;render()}
+ else if(a==='xdel'){const x=S.xs.find(y=>y.id===b.dataset.id);if(x)dialog('<h2 style="margin-top:0">Apagar partida?</h2><p>'+esc(nm(x.a))+' × '+esc(nm(x.b))+', '+x.sets.map(s=>s[0]+'-'+s[1]).join(', ')+'</p><div class="row"><button class="pri" data-a="xdel2" data-id="'+esc(x.id)+'">Apagar</button><button class="sec" data-a="x">Cancelar</button></div>')}
+ else if(a==='xdel2'){const id=b.dataset.id;closeDlg();await save(()=>S.db.doc('x1/'+id).delete(),'Partida apagada')}
+ else if(a==='all'){const bx=[...document.querySelectorAll('#pl input')],on=bx.some(i=>!i.checked);bx.forEach(i=>i.checked=on);b.textContent=on?'Desmarcar todos':'Marcar todos'}
+ else if(a==='who'){const t=tour(S.tid[S.view]),any=tm(t.id).some(m=>m.sa!=null);
+  dialog('<h2 style="margin-top:0">Quem está jogando?</h2><form id="wf"><div class="chips" id="pl">'+S.players.map(p=>'<label class="chip"><input type="checkbox" name="pl" value="'+esc(p.id)+'"'+(t.players.includes(p.id)?' checked':'')+'> '+esc(p.name)+'</label>').join('')+'</div>'+
+  '<div class="row" style="margin-top:8px"><input type="text" id="np" placeholder="Novo jogador" class="sp"><button type="button" class="sec" data-a="addp">Adicionar</button></div>'+
+  '<p class="note">'+(any?'Quem sair perde os jogos que ainda não foram lançados. Os resultados já lançados continuam valendo. Quem entrar começa a jogar na próxima rodada sorteada.':'Nenhum jogo foi lançado ainda, então a rodada 1 é sorteada de novo com quem estiver marcado.')+'</p>'+
+  '<div class="row" style="margin-top:12px"><button class="pri" type="submit">Salvar</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
+ else if(a==='x')closeDlg();
+ else if(a==='addp'){const v=$('#np').value.trim();if(!v)return;const id=v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'j'+Date.now();
+  await save(()=>S.db.doc('players/'+id).set({name:v,order:S.players.length+1}));$('#pl').insertAdjacentHTML('beforeend','<label class="chip"><input type="checkbox" name="pl" value="'+esc(id)+'" checked> '+esc(v)+'</label>');$('#np').value=''}
+ else if(a==='round'){const t=tour(S.tid[S.view]);if(t)await save(()=>addRound(t))}
+ else if(a==='close'){const t=tour(S.tid[S.view]);const st=stand(t,tm(t.id));dialog('<h2 style="margin-top:0">Encerrar torneio?</h2><p>'+esc(t.name)+' vai para o histórico com <b>'+esc(nm(st[0].id))+'</b> como campeão. Jogos não lançados são descartados.</p><div class="row"><button class="pri" data-a="close2">Encerrar</button><button class="sec" data-a="x">Cancelar</button></div>')}
+ else if(a==='close2'){const t=tour(S.tid[S.view]);closeDlg();await save(async()=>{for(const m of tm(t.id).filter(m=>m.sa==null))await S.db.doc('matches/'+m.id).delete();await S.db.doc('tours/'+t.id).update({status:'encerrado'})},'Torneio encerrado. Está no histórico.')}
+ else if(a==='reopen'){const t=tour(S.open);await save(()=>S.db.doc('tours/'+t.id).update({status:'aberto'}),'Torneio reaberto');S.tid[t.sport]=t.id;S.view=t.sport;S.open=null;S.sub='jogos';render()}
+ else if(a==='del'){const t=tour(S.open);dialog('<h2 style="margin-top:0">Excluir torneio?</h2><p>'+esc(t.name)+' e todos os seus jogos serão apagados de vez.</p><div class="row"><button class="pri" data-a="del2">Excluir</button><button class="sec" data-a="x">Cancelar</button></div>')}
+ else if(a==='del2'){const t=tour(S.open);closeDlg();S.open=null;await save(async()=>{for(const m of tm(t.id))await S.db.doc('matches/'+m.id).delete();await S.db.doc('tours/'+t.id).delete()},'Torneio excluído')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.hcard')){e.target.click()}});
+document.addEventListener('change',e=>{if(e.target.dataset.a==='pick'){S.tid[S.view]=e.target.value;S.edit=null;render()}
+ const n=e.target.name,X=S.x1;
+ if(n==='xsp'||n==='xbest'||n==='xa'||n==='xb'){if(n==='xsp'){X.sp=e.target.value;if(!BEST[X.sp].includes(X.best))X.best=3}if(n==='xbest')X.best=+e.target.value;if(n==='xa')X.a=e.target.value;if(n==='xb')X.b=e.target.value;
+  if(n==='xsp'||n==='xbest'){const need=Math.ceil(X.best/2);while(X.sets.length<need)X.sets.push(['','']);X.sets=X.sets.slice(0,X.best)}X.warn=false;document.activeElement.blur();render();return}
+ if(e.target.name==='sp'){const f=$('#nfmt');if(f)f.value=SPORT[e.target.value].fmt}});
+document.addEventListener('input',e=>{if(e.target.closest('#xf')&&e.target.dataset.i!=null){S.x1.sets[+e.target.dataset.i][+e.target.dataset.k]=e.target.value;S.x1.warn=false;return}
+ const f=e.target.closest('.form');if(!f)return;const d=S.draft[f.dataset.id]||(S.draft[f.dataset.id]={});d[e.target.name]=e.target.value;d.warn=false;const w=f.querySelector('.warn');if(w)w.remove()});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pending)render()},0));
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='nf'){const fd=new FormData(f),sp=fd.get('sp'),pl=fd.getAll('pl');if(pl.length<2){toast('Escolha pelo menos 2 jogadores.');return}
+  const d=today(),same=S.tours.filter(t=>t.sport===sp&&t.date===d).length,id=(sp==='squash'?'sq-':'tn-')+d+(same?'-'+(same+1):'');
+  const t={sport:sp,name:SPORT[sp].n+' · '+br(d)+(same?' ('+(same+1)+')':''),date:d,players:pl,fmt:fd.get('fmt')||SPORT[sp].fmt,status:'aberto',rounds:0};
+  closeDlg();await save(async()=>{await S.db.doc('tours/'+id).set(t);await addRound({...t,id})});S.view=sp;S.tid[sp]=id;S.sub='jogos';render();return}
+ if(f.id==='lf'){const em=f.em.value.trim().toLowerCase();if(!em)return;const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
+  const {error}=await S.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
+  if(error){b.disabled=false;b.textContent='Enviar código';toast(/rate|limit/i.test(error.message)?'Muitos envios. Espere alguns minutos e tente de novo.':'Não foi possível enviar o código.');return}
+  codeDlg(em);return}
+ if(f.id==='cf'){const em=f.dataset.em,cd=f.cd.value.replace(/\D/g,'');const {error}=await S.sb.auth.verifyOtp({email:em,token:cd,type:'email'});
+  if(error){toast('Código inválido ou expirado.');return}closeDlg();toast('Pronto, você entrou.');return}
+ if(f.id==='xf'){const X=S.x1;if(!X.a||!X.b||X.a===X.b){toast('Escolha os dois jogadores.');return}
+  const sets=X.sets.map(s=>[parseInt(s[0],10),parseInt(s[1],10)]);if(sets.some(s=>isNaN(s[0])||isNaN(s[1])||s[0]<0||s[1]<0)){toast('Preencha todos os placares.');return}
+  if(sets.some(s=>s[0]===s[1])){toast('Não existe empate num '+unit(X.sp,1)+'.');return}
+  const wa=sets.filter(s=>s[0]>s[1]).length,wb=sets.length-wa,need=Math.ceil(X.best/2);
+  if(wa===wb){toast('Está empatado em '+unit(X.sp,2)+'. Falta o '+unit(X.sp,1)+' decisivo.');return}
+  if(!X.warn){let w='';if(Math.max(wa,wb)!==need)w='Numa partida '+fmtName(X.sp,X.best).toLowerCase()+', quem vence fecha com '+need+' '+unit(X.sp,need)+'.';else if(sets.some(s=>!valid(X.sp,s[0],s[1])))w='Algum placar não fecha um '+unit(X.sp,1)+'.';
+   if(w){X.warn=w;document.activeElement.blur();render();return}}
+  document.activeElement.blur();const doc={sport:X.sp,a:X.a,b:X.b,best:X.best,sets,wa,wb,date:today(),at:Date.now()};
+  X.sets=Array.from({length:need},()=>['','']);X.warn=false;
+  await save(()=>S.db.collection('x1').doc().set(doc),'X1: '+nm(wa>wb?X.a:X.b)+' venceu por '+Math.max(wa,wb)+'-'+Math.min(wa,wb));render();return}
+ if(f.id==='wf'){const pl=new FormData(f).getAll('pl'),t=tour(S.tid[S.view]);if(pl.length<2){toast('Marque pelo menos 2 jogadores.');return}
+  const ms=tm(t.id),any=ms.some(m=>m.sa!=null);closeDlg();
+  await save(async()=>{
+   if(!any){for(const m of ms)await S.db.doc('matches/'+m.id).delete();await S.db.doc('tours/'+t.id).update({players:pl,rounds:0});await addRound({...t,players:pl,rounds:0},true)}
+   else{for(const m of ms.filter(m=>m.sa==null&&(!pl.includes(m.a)||!pl.includes(m.b))))await S.db.doc('matches/'+m.id).delete();await S.db.doc('tours/'+t.id).update({players:pl})}
+  },'Jogadores atualizados: '+pl.length);return}
+ const id=f.dataset.id,m=S.matches.find(x=>x.id===id),t=tour(m.t),a=parseInt(f.a.value,10),b=parseInt(f.b.value,10),d=S.draft[id]||(S.draft[id]={});
+ if(isNaN(a)||isNaN(b)||a<0||b<0){toast('Preencha os dois placares.');return}
+ if(a===b){toast('Não existe empate. Confira o placar.');return}
+ if(!valid(t.sport,a,b)&&!d.warn){d.a=a;d.b=b;d.warn=true;document.activeElement.blur();render();return}
+ document.activeElement.blur();delete S.draft[id];S.edit=null;
+ await save(()=>S.db.doc('matches/'+id).update({sa:a,sb:b,at:Date.now()}),'Jogo '+m.n+': '+nm(a>b?m.a:m.b)+' venceu '+Math.max(a,b)+'-'+Math.min(a,b))});
+$('#plus').addEventListener('click',()=>newDlg());
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;S.edit=null;S.open=null;if(S.view!=='hist'&&!['jogos','class','mano','ind'].includes(S.sub))S.sub='jogos';try{localStorage.setItem('sqt-view',S.view)}catch(e){}render();scrollTo(0,0)});
+render();
+setTimeout(()=>{const sp=$('#splash');sp.classList.add('out');setTimeout(()=>sp.remove(),600)},1700);
+
+(async()=>{
+ if(!window.supabase){S.nodb=true;render();return}
+ const sb=window.supabase.createClient('https://jitjquyqvrisuliskpil.supabase.co','sb_publishable_Riv8H3iJO1hc7V-8zYAXlA_WN-L1TXU',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});S.sb=sb;
+ const MAP={players:'players',tours:'tours',matches:'matches',x1:'xs'};
+ const norm={players:r=>({id:r.id,name:r.name,order:r.ord,full:r.full_name}),tours:r=>r,matches:r=>r,x1:r=>r};
+ const timer=setTimeout(()=>{S.stale=true;render()},10000);
+ async function load(tbl){const {data,error}=await sb.from(tbl).select('*');if(error){console.warn(tbl,error.message);return}
+  S[MAP[tbl]]=data.map(norm[tbl]);if(tbl==='players')S.players.sort((x,y)=>(x.order||0)-(y.order||0));S.ready[MAP[tbl][0]]=1;
+  if(S.ready.p&&S.ready.t&&S.ready.m&&S.ready.x)clearTimeout(timer);render()}
+ const fix=(tbl,o)=>{o={...o};if(tbl==='players'){if('order' in o){o.ord=o.order;delete o.order}if('full' in o){o.full_name=o.full;delete o.full}}return o};
+ const chk=r=>{const e=r&&r.error;if(e)throw {code:(e.code==='42501'||/row-level|permission/i.test(e.message||''))?'invalid_argument':'unavailable',message:e.message}};
+ S.db={doc(path){const [tbl,id]=path.split('/');return{
+   set:async o=>{chk(await sb.from(tbl).upsert({id,...fix(tbl,o)}));await load(tbl)},
+   update:async o=>{chk(await sb.from(tbl).update(fix(tbl,o)).eq('id',id));await load(tbl)},
+   delete:async()=>{chk(await sb.from(tbl).delete().eq('id',id));await load(tbl)}}},
+  collection(tbl){return{doc:()=>({set:async o=>{chk(await sb.from(tbl).insert(fix(tbl,o)));await load(tbl)}})}}};
+ render();
+ async function who(session){S.user=session&&session.user||null;S.canEdit=false;
+  if(S.user){const {data}=await sb.from('editors').select('email').limit(1);S.canEdit=!!(data&&data.length)}render()}
+ sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>who(session),0)});
+ const {data:{session}}=await sb.auth.getSession();await who(session);
+ await Promise.all(Object.keys(MAP).map(load));
+ const pend={};sb.channel('mudancas').on('postgres_changes',{event:'*',schema:'public'},p=>{const t=p.table;if(!MAP[t])return;clearTimeout(pend[t]);pend[t]=setTimeout(()=>load(t),250)}).subscribe();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(MAP).forEach(load)});
+})();
+$('#me').addEventListener('click',meDlg);
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#inst').style.display=''});
+$('#inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('#inst').style.display='none'});
+{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let seen=false;try{seen=localStorage.getItem('sqt-ios')==='1'}catch(e){}
+ if(ios&&!standalone&&!seen){const d=document.createElement('div');d.id='iosb';d.innerHTML='<span style="flex:1">Para instalar: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span><button class="sec" style="min-height:36px">OK</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{d.remove();try{localStorage.setItem('sqt-ios','1')}catch(e){}}}}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
