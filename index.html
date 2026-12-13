@@ -42,8 +42,8 @@ header p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap;overf
 .hb+.hb,.hb+#plus{margin-left:0}
 #iosb{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;max-width:620px;margin:0 auto;background:var(--glass2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--stroke);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);display:flex;gap:10px;align-items:center;font-size:14px}
 #plus{flex:none;background:var(--acc);color:#fff;width:42px;height:42px;min-height:42px;padding:0;font-size:26px;line-height:1;font-weight:400;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 45%,transparent)}
-.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--sh)}
-.bnav button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-height:52px;border-radius:22px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--sh)}
+.bnav button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-height:52px;border-radius:20px;font-size:9.5px;font-weight:600;color:var(--mut)}
 .bnav svg{width:23px;height:23px}
 .ic{display:grid;place-items:center}
 .bnav button[aria-selected=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
@@ -132,6 +132,26 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 @keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 @keyframes up{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.pf-chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 4px}
+.pf-chips button{flex:none;background:none;padding:0;min-height:auto;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mut);border-radius:14px}
+.pf-chips button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.pf-chips button[aria-pressed=true] .av{box-shadow:0 0 0 3px var(--acc),0 4px 10px rgba(0,0,0,.15)}
+.pfh{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.pfh h2{margin:0;font-size:30px;font-weight:800;line-height:1.05}
+.pfh .av{box-shadow:0 0 0 4px #ffffff88,0 8px 20px rgba(0,0,0,.25)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badges span{background:#ffffff2e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center}
+.kpis b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.kpis span{font-size:12px;color:var(--mut)}
+.res{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:800;font-size:13px;color:#fff;background:var(--loss)}
+.res.v{background:var(--win)}
+.gl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gl:last-child{border-bottom:0}
+.gl small{display:block;color:var(--mut);font-size:12px}
+.bar2{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--win),color-mix(in srgb,var(--win) 60%,#fff))}
 </style>
 </head><body>
 <div id="splash" aria-hidden="true"><div class="sl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="spS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#spA)"/><g transform="translate(6 10) scale(.9)"><g transform="translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="spt"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs><g clip-path="url(#spt)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g><g transform="translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="sps"><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs><g clip-path="url(#sps)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g></g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#spS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg></div><b>Squash &amp; Tênis</b><span>Torneios · X1 · Ranking</span><i></i></div>
@@ -146,6 +166,7 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 <button data-v="tenis" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/></svg></span>Tênis</button>
 <button data-v="x1" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M12 12l0 0"/><path d="M6 15l3 3M18 15l-3 3"/></svg></span>X1</button>
 <button data-v="rank" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6h4v6M10 20V8h4v12M14 20v-9h4v9"/></svg></span>Ranking</button>
+<button data-v="perfil" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>Perfil</button>
 <button data-v="hist" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span>Histórico</button>
 <button data-v="regras" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg></span>Regras</button>
 </nav>
@@ -172,6 +193,7 @@ const HEAD={
  x1:TILE('x','#ffb340','#f07800','<g transform="translate(4 2) scale(.82)">'+TEN('kx1','rotate(-30 60 74) scale(.8) translate(14 8)')+SQU('kx2','rotate(30 60 74) scale(.8) translate(14 8)')+'</g><circle cx="86" cy="88" r="20" fill="#fff"/><text x="86" y="96" text-anchor="middle" font-size="22" font-weight="800" font-family="-apple-system,Helvetica,Arial,sans-serif" fill="#f07800">X1</text>'),
  rank:TILE('r','#8a88ff','#4b48d6','<rect x="18" y="62" width="26" height="34" rx="5" fill="#fff" opacity=".85"/><rect x="47" y="44" width="26" height="52" rx="5" fill="#fff"/><rect x="76" y="72" width="26" height="24" rx="5" fill="#fff" opacity=".7"/><text x="60" y="82" text-anchor="middle" font-size="22" font-weight="800" font-family="-apple-system,Helvetica,Arial,sans-serif" fill="#4b48d6">1</text><path d="M46 36 L50 22 L56 30 L60 18 L64 30 L70 22 L74 36Z" fill="#ffd60a"/>'),
  hist:TILE('h','#ffcf4d','#e09400','<path d="M40 24h40v20a20 20 0 0 1-40 0z" fill="#fff"/><path d="M40 30H28a14 14 0 0 0 14 16M80 30h12a14 14 0 0 1-14 16" '+W.replace('7','6')+'/><path d="M60 64v14" '+W+'/><rect x="42" y="80" width="36" height="9" rx="3" fill="#fff"/><rect x="36" y="89" width="48" height="9" rx="3" fill="#fff"/>'),
+ perfil:TILE('pf','#5fd4c6','#0f8a7e','<circle cx="60" cy="44" r="20" fill="#fff"/><path d="M24 100c0-20 16-34 36-34s36 14 36 34z" fill="#fff"/><circle cx="88" cy="30" r="9" fill="#d8f04a" stroke="#fff" stroke-width="2"/>'),
  regras:TILE('g','#7c8aa5','#3f4a5e','<path d="M28 30a6 6 0 0 1 6-6h52v66H34a6 6 0 0 0-6 6z" fill="#fff"/><path d="M28 96a6 6 0 0 1 6-6h52v6H34" fill="#dfe5ee"/><path d="M42 42h30M42 54h30M42 66h20" stroke="#3f4a5e" stroke-width="5" stroke-linecap="round"/>')};
 const ART={tenis:'<svg viewBox="0 0 120 120">'+TEN('ct','rotate(-30 60 60)')+TBALL+'</svg>',squash:'<svg viewBox="0 0 120 120">'+SQU('cs','rotate(-30 60 60)')+SBALL+'</svg>',
  both:'<svg viewBox="0 0 120 120">'+TEN('ct2','rotate(-28 60 70) scale(.85) translate(10 6)')+SQU('cs2','rotate(28 60 70) scale(.85) translate(10 6)')+'</svg>'};
@@ -217,8 +239,8 @@ async function save(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){toast(e&&e.co
 function render(){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.view));
  document.documentElement.style.setProperty('--acc',S.view==='tenis'||(S.view==='x1'&&S.x1.sp==='tenis')?'var(--tn)':'var(--sq)');
- {const T={squash:'Squash',tenis:'Tênis',x1:'X1',rank:'Ranking',hist:'Histórico',regras:'Regras'};$('#ttl').textContent=T[S.view];
-  let st='';if(S.view==='squash'||S.view==='tenis'){const t=tour(S.tid[S.view])||S.tours.find(x=>x.sport===S.view&&x.status!=='encerrado');st=t?t.name:(S.ready.t?'Nenhum torneio em andamento':'')}else st={x1:'Partidas mano a mano',rank:'Torneios + X1, tudo somado',hist:'Torneios encerrados',regras:'Squash e tênis'}[S.view];$('#stl').textContent=st;
+ {const T={squash:'Squash',tenis:'Tênis',x1:'X1',rank:'Ranking',perfil:'Perfil',hist:'Histórico',regras:'Regras'};$('#ttl').textContent=T[S.view];
+  let st='';if(S.view==='squash'||S.view==='tenis'){const t=tour(S.tid[S.view])||S.tours.find(x=>x.sport===S.view&&x.status!=='encerrado');st=t?t.name:(S.ready.t?'Nenhum torneio em andamento':'')}else st={x1:'Partidas mano a mano',rank:'Torneios + X1, tudo somado',perfil:'Tudo de cada jogador',hist:'Torneios encerrados',regras:'Squash e tênis'}[S.view];$('#stl').textContent=st;
   $('#plus').style.display=(S.view==='squash'||S.view==='tenis')&&S.db&&S.canEdit?'':'none';$('#me').textContent=S.user?(S.canEdit?'Editor':'Conta'):'Entrar';$('#plus').setAttribute('aria-label',S.view==='x1'?'Nova partida':'Novo torneio')}
  {const el=$('#art'),k=HEAD[S.view]?S.view:'squash';if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=HEAD[k]}}
  const a=document.activeElement;if(a&&a.closest&&a.closest('.form,.xf')){S.pending=true;return}
@@ -226,7 +248,7 @@ function render(){
  if(S.view==='regras'){app.innerHTML=RULES;return}
  if(!S.db){app.innerHTML='<div class="empty">'+(S.nodb?'Não foi possível carregar o app. Confira a internet e abra de novo.':'Carregando…')+'</div>';return}
  if(!(S.ready.p&&S.ready.t&&S.ready.m&&S.ready.x)){app.innerHTML='<div class="empty">'+(S.stale?'Não deu para buscar os dados ainda. Confira a conexão.':'Carregando…')+'</div>';return}
- app.innerHTML=S.view==='rank'?rankView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
+ app.innerHTML=S.view==='rank'?rankView():S.view==='perfil'?profView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
 
 function sportView(sp){
  const open=S.tours.filter(t=>t.sport===sp&&t.status!=='encerrado').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -460,9 +482,9 @@ function rankView(){
  if(!rows.length)return chips+'<div class="card empty">Nenhum jogo lançado ainda.</div>';
  const tot=rows.reduce((q,r)=>q+r.j,0)/2,xt=rows.reduce((q,r)=>q+r.xj,0)/2;
  const top=[rows[1],rows[0],rows[2]],H=[86,118,64],L=['2º','1º','3º'];
- let h=chips+'<div class="card"><div class="podium">'+top.map((r,i)=>r?'<div class="pd">'+(i===1?'<span style="font-size:22px" aria-hidden="true">👑</span>':'')+av(r.id,i===1?64:50)+'<b>'+esc(nm(r.id))+'</b><div class="bar" style="height:'+H[i]+'px'+(i===1?'':';opacity:.8')+'">'+r.v+'<small>'+L[i]+' · '+pct(r)+'%</small></div></div>':'<div></div>').join('')+'</div>'+
+ let h=chips+'<div class="card"><div class="podium">'+top.map((r,i)=>r?'<div class="pd" data-a="prof" data-id="'+esc(r.id)+'" role="button" tabindex="0" style="cursor:pointer">'+(i===1?'<span style="font-size:22px" aria-hidden="true">👑</span>':'')+av(r.id,i===1?64:50)+'<b>'+esc(nm(r.id))+'</b><div class="bar" style="height:'+H[i]+'px'+(i===1?'':';opacity:.8')+'">'+r.v+'<small>'+L[i]+' · '+pct(r)+'%</small></div></div>':'<div></div>').join('')+'</div>'+
  '<div class="stats"><div><b>'+tot+'</b><span>jogos</span></div><div><b>'+(tot-xt)+'</b><span>em torneios</span></div><div><b>'+xt+'</b><span>X1</span></div></div></div>';
- h+='<div class="card"><h2 style="margin-top:0">Classificação</h2>'+rows.map((r,i)=>'<div class="rk"><div class="pos">'+(i+1)+'</div>'+av(r.id,42)+'<div><div class="nm">'+esc(nm(r.id))+(r.tit?' <span title="Títulos">'+'🏆'.repeat(Math.min(r.tit,3))+(r.tit>3?'×'+r.tit:'')+'</span>':'')+'</div><div class="det">'+r.v+'V '+r.d+'D · '+pct(r)+'% · saldo '+(r.s>0?'+':'')+r.s+'<span class="fm" aria-label="Últimos jogos">'+r.f.slice(-5).map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+'</span></div></div><div class="pts">'+r.v+'<small>pts</small></div></div>').join('')+
+ h+='<div class="card"><h2 style="margin-top:0">Classificação</h2>'+rows.map((r,i)=>'<div class="rk" data-a="prof" data-id="'+esc(r.id)+'" role="button" tabindex="0" style="cursor:pointer"><div class="pos">'+(i+1)+'</div>'+av(r.id,42)+'<div><div class="nm">'+esc(nm(r.id))+(r.tit?' <span title="Títulos">'+'🏆'.repeat(Math.min(r.tit,3))+(r.tit>3?'×'+r.tit:'')+'</span>':'')+'</div><div class="det">'+r.v+'V '+r.d+'D · '+pct(r)+'% · saldo '+(r.s>0?'+':'')+r.s+'<span class="fm" aria-label="Últimos jogos">'+r.f.slice(-5).map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+'</span></div></div><div class="pts">'+r.v+'<small>pts</small></div></div>').join('')+
  '<p class="note">Cada vitória vale 1 ponto, seja num jogo de torneio ou num X1. O desempate é pelo aproveitamento e depois pelo saldo de pontos ou games. As bolinhas mostram os últimos 5 jogos: verde é vitória. 🏆 são os títulos de torneio.</p></div>';
  return h}
 
@@ -470,6 +492,48 @@ function meDlg(){
  if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.':'Este e-mail só pode ver. Peça ao Du para liberar a edição.')+'</p><div class="row"><button class="sec" data-a="out">Sair</button><button class="pri" data-a="x">Fechar</button></div>');return}
  dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Para lançar placares. Na primeira vez, toque em <b>Criar acesso</b>, confirme pelo e-mail e depois entre aqui.</p><form id="lf"><input type="email" name="em" required autocomplete="username" placeholder="seu@email.com" style="width:100%"><input type="password" name="pw" required minlength="6" autocomplete="current-password" placeholder="Senha (mín. 6)" style="width:100%;margin-top:8px"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="signup">Criar acesso</button><span class="sp"></span><button class="ghost" type="button" data-a="forgot">Esqueci a senha</button></div></form>')}
 function newPwDlg(){dialog('<h2 style="margin-top:0">Nova senha</h2><form id="pf"><input type="password" name="pw" required minlength="6" autocomplete="new-password" placeholder="Nova senha (mín. 6)" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Salvar senha</button></div></form>')}
+
+const EMAILP={'eduardoprochet@gmail.com':'du','felipemorenoadv@gmail.com':'dila','lucasdezam@gmail.com':'dezam','jpcmonteiro.adv@gmail.com':'boy'};
+function allGames(){const g=[];
+ S.matches.forEach(m=>{if(m.sa==null)return;const t=tour(m.t);if(!t)return;g.push({sp:t.sport,a:m.a,b:m.b,sa:m.sa,sb:m.sb,at:m.at||0,ctx:t.name+' · R'+m.r,k:'t',tid:t.id})});
+ S.xs.forEach(x=>{g.push({sp:x.sport,a:x.a,b:x.b,sa:x.wa,sb:x.wb,det:x.sets.map(s=>s[0]+'-'+s[1]).join(', '),d:x.sets.reduce((q,v)=>q+v[0]-v[1],0),at:x.at||0,ctx:'X1 · '+fmtName(x.sport,x.best||x.sets.length),k:'x'})});
+ return g.sort((p,q)=>p.at-q.at)}
+function profView(){
+ if(!S.players.length)return '<div class="card empty">Carregando…</div>';
+ let pid=S.pid;if(!pid&&S.user)pid=EMAILP[(S.user.email||'').toLowerCase()];if(!pid){try{pid=localStorage.getItem('sqt-pid')}catch(e){}}
+ if(!S.players.find(p=>p.id===pid))pid=S.players[0].id;S.pid=pid;
+ const P=S.players.find(p=>p.id===pid),me=pid;
+ const chips='<div class="pf-chips">'+S.players.map(p=>'<button data-a="prof" data-id="'+esc(p.id)+'" aria-pressed="'+(p.id===pid)+'">'+av(p.id,52)+esc(p.name)+'</button>').join('')+'</div>';
+ const G=allGames().filter(x=>x.a===me||x.b===me).map(x=>{const mine=x.a===me,ms=mine?x.sa:x.sb,os=mine?x.sb:x.sa;const d=x.k==='x'?(mine?x.d:-x.d):ms-os;return {...x,op:mine?x.b:x.a,ms,os,w:ms>os,d}});
+ const pct=(v,j)=>j?Math.round(100*v/j):0,sg=n=>(n>0?'+':'')+n;
+ const by=f=>{const L=G.filter(x=>f==='all'||x.sp===f);return {j:L.length,v:L.filter(x=>x.w).length,s:L.reduce((q,x)=>q+x.d,0)}};
+ const pos=f=>{const r=rankData(f),i=r.findIndex(x=>x.id===me);return i<0?null:{p:i+1,n:r.length,tit:r[i].tit}};
+ const all=by('all'),pg=pos('all');
+ // streaks
+ let cur=0,curT='',best=0,run=0;G.forEach(x=>{if(x.w){run++;best=Math.max(best,run)}else run=0});for(let i=G.length-1;i>=0;i--){const t=G[i].w?'V':'D';if(!curT)curT=t;if(t!==curT)break;cur++}
+ // tournaments
+ const TT=S.tours.filter(t=>tm(t.id).some(m=>m.sa!=null&&(m.a===me||m.b===me))||t.players.includes(me)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const titles=S.tours.filter(t=>t.status==='encerrado').filter(t=>{const st=stand(t,tm(t.id));return st[0]&&st[0].j&&st[0].id===me}).length;
+ const big=G.filter(x=>x.w&&x.k==='t').sort((a,b)=>b.d-a.d)[0];
+ let h=chips+'<div class="card hero"><div class="pfh">'+av(me,84)+'<div><h2>'+esc(P.name)+'</h2>'+(P.full?'<div class="mut">'+esc(P.full)+'</div>':'')+
+  '<div class="badges">'+(pg?'<span>'+pg.p+'º no ranking geral</span>':'<span>Sem jogos ainda</span>')+(titles?'<span>🏆 '+titles+' título'+(titles>1?'s':'')+'</span>':'')+(cur>1&&curT==='V'?'<span>🔥 '+cur+' vitórias seguidas</span>':'')+'</div></div></div></div>';
+ h+='<div class="card"><div class="kpis"><div><b>'+all.j+'</b><span>jogos</span></div><div><b>'+all.v+'</b><span>vitórias</span></div><div><b>'+pct(all.v,all.j)+'%</b><span>aproveitamento</span></div><div><b>'+(all.j-all.v)+'</b><span>derrotas</span></div><div><b>'+sg(all.s)+'</b><span>saldo</span></div><div><b>'+best+'</b><span>melhor sequência</span></div></div>'+
+  (curT?'<p class="note" style="text-align:center">Sequência atual: '+cur+' '+(curT==='V'?'vitória':'derrota')+(cur>1?'s':'')+'</p>':'')+'</div>';
+ h+='<div class="card"><h2 style="margin-top:0">Rankings</h2><table><thead><tr><th class="l">Ranking</th><th>Posição</th><th>V-D</th><th>Aprov.</th><th>Saldo</th></tr></thead><tbody>'+
+  [['all','Geral'],['squash','Squash'],['tenis','Tênis']].map(([f,n])=>{const b=by(f),q=pos(f);return '<tr><td class="l b">'+n+'</td><td class="b">'+(q?q.p+'º de '+q.n:'–')+'</td><td>'+b.v+'-'+(b.j-b.v)+'</td><td>'+(b.j?pct(b.v,b.j)+'%':'–')+'</td><td>'+(b.j?sg(b.s):'–')+'</td></tr>'}).join('')+'</tbody></table></div>';
+ h+='<div class="card"><h2 style="margin-top:0">Torneios</h2>'+(TT.length?TT.map(t=>{const st=stand(t,tm(t.id)),i=st.findIndex(r=>r.id===me),r=st[i];const closed=t.status==='encerrado';
+   return '<div class="gl"><span class="tag '+t.sport+'">'+SPORT[t.sport].n+'</span><div><b>'+esc(t.name)+'</b><small>'+br(t.date)+' · '+(closed?'encerrado':'em andamento')+(r?' · '+r.v+'V '+r.d+'D':'')+'</small></div><div class="b" style="text-align:right">'+(r&&r.j?(closed&&i===0?'🏆 ':'')+(i+1)+'º':'–')+'</div></div>'}).join(''):'<div class="empty">Nenhum torneio ainda.</div>')+'</div>';
+ // h2h
+ const H={};G.forEach(x=>{const o=H[x.op]||(H[x.op]={v:0,d:0,s:0});x.w?o.v++:o.d++;o.s+=x.d});
+ h+='<div class="card"><h2 style="margin-top:0">Contra cada um</h2>'+(Object.keys(H).length?Object.entries(H).sort((a,b)=>(b[1].v+b[1].d)-(a[1].v+a[1].d)).map(([o,x])=>'<div class="gl">'+av(o,34)+'<div><b>'+esc(nm(o))+'</b><div class="bar2"><i style="width:'+pct(x.v,x.v+x.d)+'%"></i></div></div><div style="text-align:right"><b>'+x.v+'-'+x.d+'</b><small>saldo '+sg(x.s)+'</small></div></div>').join(''):'<div class="empty">Sem confrontos ainda.</div>')+'</div>';
+ // x1
+ const X=G.filter(x=>x.k==='x');
+ h+='<div class="card"><h2 style="margin-top:0">X1</h2>'+(X.length?'<div class="kpis" style="margin-bottom:8px"><div><b>'+X.length+'</b><span>partidas</span></div><div><b>'+X.filter(x=>x.w).length+'</b><span>vitórias</span></div><div><b>'+pct(X.filter(x=>x.w).length,X.length)+'%</b><span>aproveitamento</span></div></div>':'<div class="empty">Nenhum X1 ainda.</div>')+'</div>';
+ // last games
+ const last=G.slice(-10).reverse();
+ h+='<div class="card"><h2 style="margin-top:0">Últimos jogos</h2>'+(last.length?last.map(x=>'<div class="gl"><span class="res'+(x.w?' v':'')+'">'+(x.w?'V':'D')+'</span><div><b>× '+esc(nm(x.op))+'</b><small>'+esc(x.ctx)+(x.at&&x.k==='x'?' · '+new Date(x.at).toLocaleDateString('pt-BR'):'')+'</small></div><div class="sc" style="font-size:18px">'+(x.k==='x'?x.ms+'-'+x.os+'<small style="display:block;font-size:11px;color:var(--mut);font-weight:500">'+esc(x.det||'')+'</small>':x.ms+'-'+x.os)+'</div></div>').join(''):'<div class="empty">Nenhum jogo ainda.</div>')+
+  (big?'<p class="note">Maior vitória: '+big.ms+'-'+big.os+' contra '+esc(nm(big.op))+' ('+esc(big.ctx)+').</p>':'')+'</div>';
+ return h}
 
 function dialog(html){$('#dlgc').innerHTML=html;$('#dlg').style.display='flex'}
 function closeDlg(){$('#dlg').style.display='none'}
@@ -490,6 +554,7 @@ document.addEventListener('click',async e=>{
  else if(a==='edit'){S.edit=S.edit===b.dataset.id?null:b.dataset.id;render();const i=document.querySelector('.form input');if(i)i.focus()}
  else if(a==='cancel'){delete S.draft[S.edit];S.edit=null;document.activeElement.blur();render()}
  else if(a==='clear'){const id=b.dataset.id;document.activeElement.blur();S.edit=null;await save(()=>S.db.doc('matches/'+id).update({sa:null,sb:null,at:null}),'Placar apagado')}
+ else if(a==='prof'){S.pid=b.dataset.id;try{localStorage.setItem('sqt-pid',S.pid)}catch(e){}S.view='perfil';render();scrollTo(0,0)}
  else if(a==='new')newDlg();
  else if(a==='out'){closeDlg();await S.sb.auth.signOut();toast('Você saiu.')}
  else if(a==='signup'||a==='forgot'){const f=document.getElementById('lf'),em=f.em.value.trim().toLowerCase(),pw=f.pw.value;if(!em){toast('Digite seu e-mail.');return}
@@ -520,7 +585,7 @@ document.addEventListener('click',async e=>{
  else if(a==='del'){const t=tour(S.open);dialog('<h2 style="margin-top:0">Excluir torneio?</h2><p>'+esc(t.name)+' e todos os seus jogos serão apagados de vez.</p><div class="row"><button class="pri" data-a="del2">Excluir</button><button class="sec" data-a="x">Cancelar</button></div>')}
  else if(a==='del2'){const t=tour(S.open);closeDlg();S.open=null;await save(async()=>{for(const m of tm(t.id))await S.db.doc('matches/'+m.id).delete();await S.db.doc('tours/'+t.id).delete()},'Torneio excluído')}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.hcard')){e.target.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.hcard,.rk,.pd')){e.target.click()}});
 document.addEventListener('change',e=>{if(e.target.dataset.a==='pick'){S.tid[S.view]=e.target.value;S.edit=null;render()}
  const n=e.target.name,X=S.x1;
  if(n==='xsp'||n==='xbest'||n==='xa'||n==='xb'){if(n==='xsp'){X.sp=e.target.value;if(!BEST[X.sp].includes(X.best))X.best=3}if(n==='xbest')X.best=+e.target.value;if(n==='xa')X.a=e.target.value;if(n==='xb')X.b=e.target.value;
