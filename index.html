@@ -468,8 +468,8 @@ function rankView(){
 
 function meDlg(){
  if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.':'Este e-mail só pode ver. Peça ao Du para liberar a edição.')+'</p><div class="row"><button class="sec" data-a="out">Sair</button><button class="pri" data-a="x">Fechar</button></div>');return}
- dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Use o e-mail liberado para lançar placares. Você recebe um código de 6 dígitos.</p><form id="lf"><input type="email" name="em" required autocomplete="email" placeholder="seu@email.com" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Enviar código</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
-function codeDlg(em){dialog('<h2 style="margin-top:0">Digite o código</h2><p class="mut" style="margin-top:0">Enviamos um código para '+esc(em)+'. Confira também o spam.</p><form id="cf" data-em="'+esc(em)+'"><input type="text" name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="000000" style="width:100%;font-size:24px;letter-spacing:6px;text-align:center"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
+ dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Para lançar placares. Na primeira vez, toque em <b>Criar acesso</b>, confirme pelo e-mail e depois entre aqui.</p><form id="lf"><input type="email" name="em" required autocomplete="username" placeholder="seu@email.com" style="width:100%"><input type="password" name="pw" required minlength="6" autocomplete="current-password" placeholder="Senha (mín. 6)" style="width:100%;margin-top:8px"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="signup">Criar acesso</button><span class="sp"></span><button class="ghost" type="button" data-a="forgot">Esqueci a senha</button></div></form>')}
+function newPwDlg(){dialog('<h2 style="margin-top:0">Nova senha</h2><form id="pf"><input type="password" name="pw" required minlength="6" autocomplete="new-password" placeholder="Nova senha (mín. 6)" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Salvar senha</button></div></form>')}
 
 function dialog(html){$('#dlgc').innerHTML=html;$('#dlg').style.display='flex'}
 function closeDlg(){$('#dlg').style.display='none'}
@@ -492,6 +492,12 @@ document.addEventListener('click',async e=>{
  else if(a==='clear'){const id=b.dataset.id;document.activeElement.blur();S.edit=null;await save(()=>S.db.doc('matches/'+id).update({sa:null,sb:null,at:null}),'Placar apagado')}
  else if(a==='new')newDlg();
  else if(a==='out'){closeDlg();await S.sb.auth.signOut();toast('Você saiu.')}
+ else if(a==='signup'||a==='forgot'){const f=document.getElementById('lf'),em=f.em.value.trim().toLowerCase(),pw=f.pw.value;if(!em){toast('Digite seu e-mail.');return}
+  if(a==='signup'){if(pw.length<6){toast('Crie uma senha com pelo menos 6 caracteres.');return}const {data,error}=await S.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+   if(error){toast(/registered|exists/i.test(error.message)?'Esse e-mail já tem acesso. Use Entrar.':/rate|limit/i.test(error.message)?'Muitos envios agora. Tente de novo mais tarde.':'Não foi possível criar o acesso.');return}
+   if(data&&data.session){closeDlg();toast('Acesso criado.');return}
+   dialog('<h2 style="margin-top:0">Confirme seu e-mail</h2><p>Enviamos um link para '+esc(em)+'. Toque nele (pode abrir em qualquer navegador) e depois volte aqui e entre com e-mail e senha.</p><div class="row"><button class="pri" data-a="x">Ok</button></div>');return}
+  const {error}=await S.sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});toast(error?'Não foi possível enviar.':'Enviamos um link para criar uma nova senha.')}
  else if(a==='rs'){S.rsport=b.dataset.s;render()}
  else if(a==='xs'){S.xsport=b.dataset.s;render()}
  else if(a==='xadd'){document.activeElement.blur();if(S.x1.sets.length<S.x1.best)S.x1.sets.push(['','']);S.x1.warn=false;render()}
@@ -528,12 +534,9 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   const d=today(),same=S.tours.filter(t=>t.sport===sp&&t.date===d).length,id=(sp==='squash'?'sq-':'tn-')+d+(same?'-'+(same+1):'');
   const t={sport:sp,name:SPORT[sp].n+' · '+br(d)+(same?' ('+(same+1)+')':''),date:d,players:pl,fmt:fd.get('fmt')||SPORT[sp].fmt,status:'aberto',rounds:0};
   closeDlg();await save(async()=>{await S.db.doc('tours/'+id).set(t);await addRound({...t,id})});S.view=sp;S.tid[sp]=id;S.sub='jogos';render();return}
- if(f.id==='lf'){const em=f.em.value.trim().toLowerCase();if(!em)return;const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
-  const {error}=await S.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
-  if(error){b.disabled=false;b.textContent='Enviar código';toast(/rate|limit/i.test(error.message)?'Muitos envios. Espere alguns minutos e tente de novo.':'Não foi possível enviar o código.');return}
-  codeDlg(em);return}
- if(f.id==='cf'){const em=f.dataset.em,cd=f.cd.value.replace(/\D/g,'');const {error}=await S.sb.auth.verifyOtp({email:em,token:cd,type:'email'});
-  if(error){toast('Código inválido ou expirado.');return}closeDlg();toast('Pronto, você entrou.');return}
+ if(f.id==='lf'){const em=f.em.value.trim().toLowerCase(),pw=f.pw.value;const {error}=await S.sb.auth.signInWithPassword({email:em,password:pw});
+  if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail primeiro (veja a caixa de entrada e o spam).':'E-mail ou senha incorretos.');return}closeDlg();toast('Pronto, você entrou.');return}
+ if(f.id==='pf'){const {error}=await S.sb.auth.updateUser({password:f.pw.value});if(error){toast('Não foi possível salvar a senha.');return}closeDlg();toast('Senha atualizada.');return}
  if(f.id==='xf'){const X=S.x1;if(!X.a||!X.b||X.a===X.b){toast('Escolha os dois jogadores.');return}
   const sets=X.sets.map(s=>[parseInt(s[0],10),parseInt(s[1],10)]);if(sets.some(s=>isNaN(s[0])||isNaN(s[1])||s[0]<0||s[1]<0)){toast('Preencha todos os placares.');return}
   if(sets.some(s=>s[0]===s[1])){toast('Não existe empate num '+unit(X.sp,1)+'.');return}
@@ -580,7 +583,7 @@ setTimeout(()=>{const sp=$('#splash');sp.classList.add('out');setTimeout(()=>sp.
  render();
  async function who(session){S.user=session&&session.user||null;S.canEdit=false;
   if(S.user){const {data}=await sb.from('editors').select('email').limit(1);S.canEdit=!!(data&&data.length)}render()}
- sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>who(session),0)});
+ sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{who(session);if(ev==='PASSWORD_RECOVERY')newPwDlg()},0)});
  const {data:{session}}=await sb.auth.getSession();await who(session);
  await Promise.all(Object.keys(MAP).map(load));
  const pend={};sb.channel('mudancas').on('postgres_changes',{event:'*',schema:'public'},p=>{const t=p.table;if(!MAP[t])return;clearTimeout(pend[t]);pend[t]=setTimeout(()=>load(t),250)}).subscribe();
