@@ -205,6 +205,43 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 #onb .tabs2{display:flex;gap:6px;margin:4px 0 12px}
 #onb .tabs2 button{flex:1;background:var(--soft);min-height:40px;border-radius:12px;font-size:15px;color:var(--mut)}
 #onb .tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg1)}
+
+/* ===== responsivo: tablet e PC ===== */
+@media (min-width:760px){
+ main{padding-left:24px;padding-right:24px}
+ .hw{max-width:1180px}
+ header{padding-left:24px;padding-right:24px}
+ .bnav{max-width:720px}
+ .bnav button{font-size:12px}
+ .chart{max-height:300px}
+ .podium{max-width:560px;margin-left:auto;margin-right:auto}
+ #dlg .card{max-width:520px}
+}
+@media (min-width:900px){
+ main{max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense}
+ main>*{grid-column:span 1;margin-bottom:0!important}
+ main>.hero,main>.sub,main>.pf-chips,main>.empty,main>h2,main>h3,main>.rules,main>.sub+.card:last-child,main>.card:only-child{grid-column:1/-1}
+ main>.sub{margin:0}
+ main>.hero .lead{max-width:640px}
+ .chart{max-height:340px}
+}
+@media (min-width:1100px){
+ body{--rail:104px}
+ .bnav{left:16px;right:auto;top:calc(86px + env(safe-area-inset-top));bottom:auto;width:84px;max-width:none;margin:0;grid-template-columns:1fr;grid-auto-rows:66px;gap:4px;padding:8px;border-radius:26px}
+ .bnav button{min-height:66px;font-size:11.5px;border-radius:18px}
+ .bnav svg{width:25px;height:25px}
+ body{--pl:max(calc(var(--rail) + 20px),calc((100vw - 1180px)/2));--pr:max(28px,calc((100vw - 1180px)/2))}
+ main{padding:24px var(--pr) 40px var(--pl);max-width:none}
+ header{padding-left:var(--pl);padding-right:var(--pr)}
+ .hw{max-width:none;margin:0}
+ #toast{bottom:28px}
+ #iosb{bottom:20px}
+ .hcard:hover,.rk:hover{background:color-mix(in srgb,var(--acc) 6%,transparent);border-radius:14px}
+ button:hover{filter:brightness(1.06)}
+}
+@media (min-width:1500px){
+ main{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head><body>
 <div id="splash" aria-hidden="true"><div class="sl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="spS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#spA)"/><g transform="translate(6 10) scale(.9)"><g transform="translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="spt"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs><g clip-path="url(#spt)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g><g transform="translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="sps"><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs><g clip-path="url(#sps)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g></g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#spS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg></div><b>Squash &amp; Tênis</b><span>Torneios · X1 · Ranking</span><i></i></div>
