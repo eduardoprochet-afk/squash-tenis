@@ -36,9 +36,15 @@ header{position:sticky;top:0;z-index:5;background:var(--glass);border-bottom:1px
 .hw{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
 #art{width:46px;height:46px;flex:none;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 #art svg{width:100%;height:100%;overflow:visible}
-header h1{margin:0;font-size:30px;line-height:1.05;font-weight:800}
+header h1{margin:0;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.05;font-weight:800}
 header p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb{margin-left:auto;flex:none;min-height:38px;padding:0 14px;font-size:14px;background:var(--soft);color:var(--ink)}
+.ib{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--soft);font-size:18px;position:relative;display:grid;place-items:center;overflow:visible}
+.ib .av{box-shadow:0 0 0 2px var(--acc)}
+#bdg{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#ff9f0a;color:#fff;font:700 11px/18px -apple-system,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+#inst+.ib,#rules{margin-left:auto}
+#inst{margin-left:auto}
+#inst:not([style*=none])+#rules{margin-left:0}
+.hb{flex:none;min-height:38px;padding:0 14px;font-size:14px;background:var(--soft);color:var(--ink)}
 .hb+.hb,.hb+#plus{margin-left:0}
 .hw{gap:8px}
 .chart{width:100%;height:auto;display:block}
@@ -55,8 +61,8 @@ header p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap;overf
 .wa{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#25d366;color:#fff;font-size:17px;text-decoration:none;flex:none}
 #iosb{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;max-width:620px;margin:0 auto;background:var(--glass2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--stroke);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);display:flex;gap:10px;align-items:center;font-size:14px}
 #plus{flex:none;background:var(--acc);color:#fff;width:42px;height:42px;min-height:42px;padding:0;font-size:26px;line-height:1;font-weight:400;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 45%,transparent)}
-.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--sh)}
-.bnav button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-height:52px;border-radius:20px;font-size:9.5px;font-weight:600;color:var(--mut)}
+.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--sh)}
+.bnav button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;min-height:52px;border-radius:20px;font-size:10.5px;font-weight:600;color:var(--mut)}
 .bnav svg{width:23px;height:23px}
 .ic{display:grid;place-items:center}
 .bnav button[aria-selected=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
@@ -203,7 +209,7 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 </head><body>
 <div id="splash" aria-hidden="true"><div class="sl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset=".5" stop-color="#0a6fe0"/><stop offset="1" stop-color="#1e9e52"/></linearGradient><radialGradient id="spS" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#spA)"/><g transform="translate(6 10) scale(.9)"><g transform="translate(-4 4) rotate(-36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="spt"><ellipse cx="60" cy="40" rx="23" ry="30"/></clipPath></defs><g clip-path="url(#spt)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><ellipse cx="60" cy="40" rx="26" ry="33" fill="none" stroke="#fff" stroke-width="5"/><path d="M49 70 L57 86 M71 70 L63 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="55" y="84" width="10" height="32" rx="3" fill="#fff"/><rect x="55" y="96" width="10" height="20" rx="3" fill="#0003"/></g><g transform="translate(4 4) rotate(36 60 96) scale(.8) translate(15 14)"><defs><clipPath id="sps"><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" transform="translate(60 42) scale(.88) translate(-60 -42)"/></clipPath></defs><g clip-path="url(#sps)" stroke="#fff" stroke-width="1.3" opacity=".75"><line x1="36" y1="0" x2="36" y2="90"/><line x1="42" y1="0" x2="42" y2="90"/><line x1="48" y1="0" x2="48" y2="90"/><line x1="54" y1="0" x2="54" y2="90"/><line x1="60" y1="0" x2="60" y2="90"/><line x1="66" y1="0" x2="66" y2="90"/><line x1="72" y1="0" x2="72" y2="90"/><line x1="78" y1="0" x2="78" y2="90"/><line x1="84" y1="0" x2="84" y2="90"/><line x1="30" y1="8" x2="90" y2="8"/><line x1="30" y1="14" x2="90" y2="14"/><line x1="30" y1="20" x2="90" y2="20"/><line x1="30" y1="26" x2="90" y2="26"/><line x1="30" y1="32" x2="90" y2="32"/><line x1="30" y1="38" x2="90" y2="38"/><line x1="30" y1="44" x2="90" y2="44"/><line x1="30" y1="50" x2="90" y2="50"/><line x1="30" y1="56" x2="90" y2="56"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="30" y1="68" x2="90" y2="68"/><line x1="30" y1="74" x2="90" y2="74"/><line x1="30" y1="80" x2="90" y2="80"/></g><path d="M60 6 C83 6 87 33 83 51 C80 63 69 75 60 80 C51 75 40 63 37 51 C33 33 37 6 60 6Z" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="56.5" y="79" width="7" height="37" rx="3" fill="#fff"/><rect x="56.5" y="96" width="7" height="20" rx="3" fill="#0003"/></g></g><circle cx="60" cy="96" r="11" fill="#d8f04a" stroke="#fff" stroke-width="2"/><path d="M51 92 C56 95 56 100 52 103 M69 90 C64 93 64 99 68 102" stroke="#fff" stroke-width="1.8" fill="none"/><rect width="120" height="120" rx="28" fill="url(#spS)"/><rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#ffffff66" stroke-width="2"/></svg></div><b>Squash &amp; Tênis</b><span>Torneios · X1 · Ranking</span><i></i></div>
 
-<header><div class="hw"><div id="art" aria-hidden="true"></div><div style="min-width:0"><h1 id="ttl">Squash</h1><p id="stl"></p></div><button id="inst" class="hb" style="display:none">Instalar</button><button id="bell" class="hb" aria-label="Avisos" style="position:relative;padding:0 11px">🔔<i id="bdg" style="display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ff9f0a;color:#fff;font:700 11px/18px -apple-system,sans-serif;font-style:normal;text-align:center;padding:0 4px"></i></button><button id="me" class="hb" aria-label="Entrar">Entrar</button><button id="plus" aria-label="Novo">+</button></div></header>
+<header><div class="hw"><div id="art" aria-hidden="true"></div><div style="min-width:0"><h1 id="ttl">Squash</h1><p id="stl"></p></div><button id="inst" class="hb" style="display:none">Instalar</button><button id="rules" class="ib" aria-label="Regras">📖</button><button id="bell" class="ib" aria-label="Avisos">🔔<i id="bdg" style="display:none"></i></button><button id="me" class="ib" aria-label="Entrar">👤</button><button id="plus" aria-label="Novo">+</button></div></header>
 
 <main id="app"><div class="empty">Carregando…</div></main>
 <div id="onb" role="dialog" aria-modal="true" aria-label="Boas-vindas"><div class="in" id="onbc"></div></div>
@@ -216,7 +222,6 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 <button data-v="rank" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-6h4v6M10 20V8h4v12M14 20v-9h4v9"/></svg></span>Ranking</button>
 <button data-v="perfil" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>Perfil</button>
 <button data-v="hist" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span>Histórico</button>
-<button data-v="regras" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg></span>Regras</button>
 </nav>
 
 <script>
@@ -289,11 +294,11 @@ function render(){
  document.documentElement.style.setProperty('--acc',S.view==='tenis'||(S.view==='x1'&&S.x1.sp==='tenis')?'var(--tn)':'var(--sq)');
  {const T={squash:'Squash',tenis:'Tênis',x1:'Jogar',rank:'Ranking',perfil:'Perfil',hist:'Histórico',regras:'Regras'};$('#ttl').textContent=T[S.view];
   let st='';if(S.view==='squash'||S.view==='tenis'){const t=tour(S.tid[S.view])||S.tours.find(x=>x.sport===S.view&&x.status!=='encerrado');st=t?t.name:(S.ready.t?'Nenhum torneio em andamento':'')}else st={x1:'Hoje, convites e X1',rank:'Torneios + X1, tudo somado',perfil:'Tudo de cada jogador',hist:'Torneios encerrados',regras:'Squash e tênis'}[S.view];$('#stl').textContent=st;
-  $('#plus').style.display=(S.view==='squash'||S.view==='tenis')&&S.db&&S.canEdit?'':'none';$('#me').textContent=S.user?(S.canEdit?'Editor':'Conta'):'Entrar';$('#plus').setAttribute('aria-label',S.view==='x1'?'Nova partida':'Novo torneio')}
+  $('#plus').style.display=(S.view==='squash'||S.view==='tenis')&&S.db&&S.canEdit?'':'none';{const me=$('#me'),k=S.user?(S.mePid||'u'):'';if(me.dataset.k!==k){me.dataset.k=k;me.innerHTML=S.mePid?av(S.mePid,40):(S.user?'🙂':'👤');me.setAttribute('aria-label',S.user?'Sua conta':'Entrar')}}$('#plus').setAttribute('aria-label',S.view==='x1'?'Nova partida':'Novo torneio')}
  {const el=$('#art'),k=HEAD[S.view]?S.view:'squash';if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=HEAD[k]}}
  const a=document.activeElement;if(a&&a.closest&&a.closest('.form,.xf')){S.pending=true;return}
  S.pending=false;const app=$('#app');
- if(S.view==='regras'){app.innerHTML=RULES;return}
+ if(S.view==='regras'){app.innerHTML=RULES;if(installedOrApp()){const c=document.getElementById('instcard');if(c)c.remove()}return}
  if(!S.db){app.innerHTML='<div class="empty">'+(S.nodb?'Não foi possível carregar o app. Confira a internet e abra de novo.':'Carregando…')+'</div>';return}
  if(!(S.ready.p&&S.ready.t&&S.ready.m&&S.ready.x)){app.innerHTML='<div class="empty">'+(S.stale?'Não deu para buscar os dados ainda. Confira a conexão.':'Carregando…')+'</div>';return}
  app.innerHTML=S.view==='rank'?rankView():S.view==='perfil'?profView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
@@ -371,7 +376,7 @@ function histView(){
 
 const unit=(sp,n)=>sp==='squash'?(n===1?'game':'games'):(n===1?'set':'sets');
 const fmtName=(sp,n)=>n===1?'1 '+unit(sp,1):'Melhor de '+n;
-function x1View(){return agendaHtml()+x1Body()}
+function x1View(){return agendaCard()+agendaHtml()+x1Body()}
 function x1Body(){
  const f=S.x1,sp=f.sp,opt=v=>'<option value="">Escolher</option>'+S.players.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===v?' selected':'')+'>'+esc(p.name)+'</option>').join('');
  const U=sp==='squash'?'Game':'Set';
@@ -396,7 +401,7 @@ function x1Stats(f,inX1){
  const rows=Object.values(P).sort((a,b)=>b.v-a.v||(b.sp-b.sc)-(a.sp-a.sc));
  return (inX1?'':'<h2>X1</h2>')+'<div class="card"><h2 style="margin-top:0">Retrospecto X1</h2><table><thead><tr><th class="l">Jogador</th><th>J</th><th>V</th><th>D</th><th>Sets/games</th></tr></thead><tbody>'+rows.map(r=>'<tr><td class="l b">'+esc(nm(r.id))+'</td><td>'+r.j+'</td><td>'+r.v+'</td><td>'+r.d+'</td><td>'+r.sp+'-'+r.sc+'</td></tr>').join('')+'</tbody></table>'+
  '<h3>Confrontos</h3><table><tbody>'+Object.values(pr).map(q=>'<tr><td class="l">'+esc(nm(q.a))+' × '+esc(nm(q.b))+'</td><td class="b">'+q.va+'-'+q.vb+'</td><td>'+(q.va===q.vb?'Empate':esc(nm(q.va>q.vb?q.a:q.b)))+'</td></tr>').join('')+'</tbody></table></div>'}
-const RULES=`<div class="rules"><div class="card"><div class="row"><b class="sp">Instalar no celular</b><button class="sec" data-a="installg">Ver passo a passo</button></div></div>
+const RULES=`<div class="rules"><div class="card" id="instcard"><div class="row"><b class="sp">Instalar no celular</b><button class="sec" data-a="installg">Ver passo a passo</button></div></div>
 <div class="card"><h2>Squash</h2>
 <p class="mut" style="margin-top:0">O guia completo para quem está começando. As medidas seguem a quadra oficial.</p>
 
@@ -534,7 +539,7 @@ function rankView(){
  let h=chips+'<div class="card"><div class="podium">'+top.map((r,i)=>r?'<div class="pd" data-a="prof" data-id="'+esc(r.id)+'" role="button" tabindex="0" style="cursor:pointer">'+(i===1?'<span style="font-size:22px" aria-hidden="true">👑</span>':'')+av(r.id,i===1?64:50)+'<b>'+esc(nm(r.id))+'</b><div class="bar" style="height:'+H[i]+'px'+(i===1?'':';opacity:.8')+'">'+r.v+'<small>'+L[i]+' · '+pct(r)+'%</small></div></div>':'<div></div>').join('')+'</div>'+
  '<div class="stats"><div><b>'+tot+'</b><span>jogos</span></div><div><b>'+(tot-xt)+'</b><span>em torneios</span></div><div><b>'+xt+'</b><span>X1</span></div></div></div>';
  h+=raceChart(f);
- h+='<div class="card"><h2 style="margin-top:0">Classificação</h2>'+rows.map((r,i)=>'<div class="rk" data-a="prof" data-id="'+esc(r.id)+'" role="button" tabindex="0" style="cursor:pointer"><div class="pos">'+(i+1)+'</div>'+av(r.id,42)+'<div><div class="nm">'+esc(nm(r.id))+(r.tit?' <span title="Títulos">'+'🏆'.repeat(Math.min(r.tit,3))+(r.tit>3?'×'+r.tit:'')+'</span>':'')+'</div><div class="det">'+r.v+'V '+r.d+'D · '+pct(r)+'% · saldo '+(r.s>0?'+':'')+r.s+'<span class="fm" aria-label="Últimos jogos">'+r.f.slice(-5).map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+'</span></div></div><div class="pts">'+r.v+'<small>pts</small></div></div>').join('')+
+ h+='<div class="card"><h2 style="margin-top:0">Classificação</h2>'+rows.map((r,i)=>'<div class="rk" data-a="prof" data-id="'+esc(r.id)+'" role="button" tabindex="0" style="cursor:pointer'+(S.user&&r.id===S.mePid?';background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:14px;padding-inline:8px;margin-inline:-8px':'')+'"><div class="pos">'+(i+1)+'</div>'+av(r.id,42)+'<div><div class="nm">'+esc(nm(r.id))+(r.tit?' <span title="Títulos">'+'🏆'.repeat(Math.min(r.tit,3))+(r.tit>3?'×'+r.tit:'')+'</span>':'')+'</div><div class="det">'+r.v+'V '+r.d+'D · '+pct(r)+'% · saldo '+(r.s>0?'+':'')+r.s+'<span class="fm" aria-label="Últimos jogos">'+r.f.slice(-5).map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+'</span></div></div><div class="pts">'+r.v+'<small>pts</small></div></div>').join('')+
  '<p class="note">Cada vitória vale 1 ponto, seja num jogo de torneio ou num X1. O desempate é pelo aproveitamento e depois pelo saldo de pontos ou games. As bolinhas mostram os últimos 5 jogos: verde é vitória. 🏆 são os títulos de torneio.</p></div>';
  return h}
 
@@ -550,10 +555,11 @@ function allGames(){const g=[];
  return g.sort((p,q)=>p.at-q.at)}
 function profView(){
  if(!S.players.length)return '<div class="card empty">Carregando…</div>';
- let pid=S.pid;if(!pid&&S.user)pid=S.mePid;if(!pid){try{pid=localStorage.getItem('sqt-pid')}catch(e){}}
+ let pid=S.pid;if(!S.pidTouched&&S.user&&S.mePid)pid=S.mePid;if(!pid&&S.user)pid=S.mePid;if(!pid){try{pid=localStorage.getItem('sqt-pid')}catch(e){}}
  if(!S.players.find(p=>p.id===pid))pid=S.players[0].id;S.pid=pid;
  const P=S.players.find(p=>p.id===pid),me=pid;
- const chips='<div class="pf-chips">'+S.players.map(p=>'<button data-a="prof" data-id="'+esc(p.id)+'" aria-pressed="'+(p.id===pid)+'">'+av(p.id,52)+esc(p.name)+'</button>').join('')+'</div>';
+ const mineId=S.user?S.mePid:null,ordered=mineId?[...S.players.filter(p=>p.id===mineId),...S.players.filter(p=>p.id!==mineId)]:S.players;
+ const chips='<div class="pf-chips">'+ordered.map(p=>'<button data-a="prof" data-id="'+esc(p.id)+'" aria-pressed="'+(p.id===pid)+'">'+av(p.id,52)+(p.id===mineId?'<span style="color:var(--acc);font-weight:800">Você</span>':esc(p.name))+'</button>').join('')+'</div>';
  const G=allGames().filter(x=>x.a===me||x.b===me).map(x=>{const mine=x.a===me,ms=mine?x.sa:x.sb,os=mine?x.sb:x.sa;const d=x.k==='x'?(mine?x.d:-x.d):ms-os;return {...x,op:mine?x.b:x.a,ms,os,w:ms>os,d}});
  const pct=(v,j)=>j?Math.round(100*v/j):0,sg=n=>(n>0?'+':'')+n;
  const by=f=>{const L=G.filter(x=>f==='all'||x.sp===f);return {j:L.length,v:L.filter(x=>x.w).length,s:L.reduce((q,x)=>q+x.d,0)}};
@@ -566,7 +572,7 @@ function profView(){
  const titles=S.tours.filter(t=>t.status==='encerrado').filter(t=>{const st=stand(t,tm(t.id));return st[0]&&st[0].j&&st[0].id===me}).length;
  const big=G.filter(x=>x.w&&x.k==='t').sort((a,b)=>b.d-a.d)[0];
  let h=chips+'<div class="card hero"><div class="pfh">'+av(me,84)+'<div><h2>'+esc(P.name)+'</h2>'+(P.full?'<div class="mut">'+esc(P.full)+'</div>':'')+
-  '<div class="badges">'+(pg?'<span>'+pg.p+'º no ranking geral</span>':'<span>Sem jogos ainda</span>')+(titles?'<span>🏆 '+titles+' título'+(titles>1?'s':'')+'</span>':'')+(cur>1&&curT==='V'?'<span>🔥 '+cur+' vitórias seguidas</span>':'')+'</div></div></div></div>';
+  '<div class="badges">'+(S.user&&me===S.mePid?'<span>⭐ Seu perfil</span>':'')+(pg?'<span>'+pg.p+'º no ranking geral</span>':'<span>Sem jogos ainda</span>')+(titles?'<span>🏆 '+titles+' título'+(titles>1?'s':'')+'</span>':'')+(cur>1&&curT==='V'?'<span>🔥 '+cur+' vitórias seguidas</span>':'')+'</div></div></div></div>';
  h+='<div class="card"><div class="kpis"><div><b>'+all.j+'</b><span>jogos</span></div><div><b>'+all.v+'</b><span>vitórias</span></div><div><b>'+pct(all.v,all.j)+'%</b><span>aproveitamento</span></div><div><b>'+(all.j-all.v)+'</b><span>derrotas</span></div><div><b>'+sg(all.s)+'</b><span>saldo</span></div><div><b>'+best+'</b><span>melhor sequência</span></div></div>'+
   (curT?'<p class="note" style="text-align:center">Sequência atual: '+cur+' '+(curT==='V'?'vitória':'derrota')+(cur>1?'s':'')+'</p>':'')+'</div>';
  {let v=0;const ev=G.map((x,i)=>{if(x.w)v++;return Math.round(100*v/(i+1))});let c=0;const sal=G.map(x=>c+=x.d);
@@ -623,12 +629,12 @@ function agendaHtml(){const me=myPid(),d=todayStr();
    '<small>'+(st==='aceito'?'✅ Aceito por '+esc(nm(i.resp)):st==='recusado'?'❌ Recusado por '+esc(nm(i.resp)):'⏳ Aguardando')+'</small>'+
    (S.canEdit&&st==='aberto'&&forMe?'<div class="row" style="margin-top:6px"><button class="pri" data-a="invok" data-id="'+esc(i.id)+'" style="min-height:36px">Aceitar</button><button class="sec" data-a="invno" data-id="'+esc(i.id)+'" style="min-height:36px">Recusar</button></div>':'')+
    (S.canEdit&&i.from_p===me?'<button class="ghost" data-a="invdel" data-id="'+esc(i.id)+'" style="min-height:32px;padding:0">Cancelar convite</button>':'')+
-   '</div><a class="wa" target="_blank" rel="noopener" href="'+waLink(txt)+'" aria-label="Enviar no WhatsApp">✆</a></div>'}).join(''):'<p class="mut" style="margin:8px 0 0">Nenhum convite nos últimos 14 dias.</p>')+'</div>';
+   (i.dt&&i.dt>Date.now()&&st!=='recusado'?'<button class="ghost" data-a="calmenu" data-id="'+esc(i.id)+'" style="min-height:32px;padding:0">⏰ Lembrete na agenda</button>':'')+'</div><a class="wa" target="_blank" rel="noopener" href="'+waLink(txt)+'" aria-label="Enviar no WhatsApp">✆</a></div>'}).join(''):'<p class="mut" style="margin:8px 0 0">Nenhum convite nos últimos 14 dias.</p>')+'</div>';
  if(S.canEdit&&!me)h+='<p class="note">Seu e-mail não está ligado a um jogador. Peça ao Du para ajustar.</p>';
  return h}
 function invDlg(){const me=myPid();dialog('<h2 style="margin-top:0">Convidar para jogar</h2><form id="ivf"><div class="chips">'+['squash','tenis'].map((k,i)=>'<label class="chip"><input type="radio" name="sp" value="'+k+'"'+(i===0?' checked':'')+'> '+SPORT[k].n+'</label>').join('')+'</div>'+
  '<label class="mut" style="display:block;margin-top:10px;font-size:13px">Quem<select name="to" style="width:100%;margin-top:4px"><option value="">Todo mundo</option>'+S.players.filter(p=>p.id!==me).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label>'+
- '<input type="text" name="quando" placeholder="Quando (ex.: hoje 19h)" style="width:100%;margin-top:10px"><input type="text" name="local" placeholder="Onde (opcional)" style="width:100%;margin-top:8px"><input type="text" name="note" placeholder="Recado (opcional)" style="width:100%;margin-top:8px">'+
+ '<div class="two" style="margin-top:10px"><label>Dia<input type="date" name="dia" required value="'+today()+'" style="width:100%"></label><label>Hora<input type="time" name="hora" required value="'+nextHour()+'" style="width:100%"></label></div><input type="text" name="local" placeholder="Onde (opcional)" style="width:100%;margin-top:8px"><input type="text" name="note" placeholder="Recado (opcional)" style="width:100%;margin-top:8px">'+
  '<div class="row" style="margin-top:12px"><button class="pri" type="submit">Enviar convite</button><button class="sec" type="button" data-a="x">Cancelar</button></div></form>')}
 function events(){const E=[];
  S.matches.forEach(m=>{if(m.sa==null||!m.at)return;const t=tour(m.t);if(!t)return;const w=m.sa>m.sb;E.push({id:'m'+m.id+m.at,at:m.at,ic:SPORT[t.sport].n==='Squash'?'🔵':'🟢',t:nm(w?m.a:m.b)+' venceu '+nm(w?m.b:m.a)+' '+Math.max(m.sa,m.sb)+'-'+Math.min(m.sa,m.sb),s:t.name+' · rodada '+m.r})});
@@ -648,7 +654,8 @@ function feedDlg(){const E=events().slice(0,40),perm=window.Notification?Notific
  lastSeen=Date.now();try{localStorage.setItem('sqt-seen',lastSeen)}catch(e){}checkNew()}
 
 const O={step:'welcome',pid:null,mode:'login',err:'',busy:false,os:/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'android':'pc'};
-const isStandalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const isStandalone=()=>!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+const installedOrApp=()=>{try{return isStandalone()||localStorage.getItem('sqt-installed')==='1'}catch(e){return isStandalone()}};
 function onb(step){if(step)O.step=step;O.err='';$('#onb').classList.add('on');onbRender()}
 function onbClose(){$('#onb').classList.remove('on');try{localStorage.setItem('sqt-welcomed','1')}catch(e){}render()}
 const SHAREI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -659,7 +666,7 @@ function installHtml(){const o=O.os;
 function onbRender(){const c=$('#onbc'),st=O.step,pl=S.players;let h='';
  const top=(back)=>'<div class="top">'+(back?'<button class="back" data-o="go" data-v="'+back+'">‹ Voltar</button>':'<span></span>')+'<button class="x" data-o="close" aria-label="Fechar">✕</button></div>';
  if(st==='welcome'){h=top()+'<div class="logo">'+LOGO+'</div><h1 style="text-align:center">Squash &amp; Tênis</h1><p class="lead2" style="text-align:center">Torneios, X1, ranking e a agenda da turma, tudo num lugar só.</p>'+
-   (!isStandalone()?'<div class="card" style="padding:14px"><b>Instale no celular</b><p class="mut" style="margin:4px 0 10px">Fica com a nossa logo na tela inicial e abre em tela cheia, como um app.</p>'+installHtml()+'</div>':'')+
+   (!installedOrApp()?'<div class="card" style="padding:14px"><b>Instale no celular</b><p class="mut" style="margin:4px 0 10px">Fica com a nossa logo na tela inicial e abre em tela cheia, como um app.</p>'+installHtml()+'</div>':'')+
    '<div class="stack"><button class="pri bb" data-o="go" data-v="who">Sou da turma: entrar</button><button class="sec bb" data-o="close">Só quero ver</button></div>'}
  else if(st==='who'){h=top('welcome')+'<h1>Quem é você?</h1><p class="lead2">Toque na sua foto.</p><div class="pick">'+pl.map(p=>'<button data-o="pick" data-v="'+esc(p.id)+'" aria-pressed="'+(O.pid===p.id)+'">'+av(p.id,72)+'<b>'+esc(p.name)+'</b></button>').join('')+'</div>'}
  else if(st==='auth'){const p=pl.find(x=>x.id===O.pid),sg=O.mode==='signup';
@@ -669,7 +676,7 @@ function onbRender(){const c=$('#onbc'),st=O.step,pl=S.players;let h='';
   '<label class="f" for="obp">'+(sg?'Crie uma senha':'Senha')+'</label><div class="fi"><input id="obp" type="password" name="pw" required minlength="6" autocomplete="'+(sg?'new-password':'current-password')+'" placeholder="Mínimo 6 caracteres"><button type="button" class="eye" data-o="eye" aria-label="Mostrar senha">👁</button></div>'+
   '<div class="err" role="alert">'+esc(O.err)+'</div><div class="stack" style="margin-top:8px"><button class="pri bb" type="submit"'+(O.busy?' disabled':'')+'>'+(O.busy?'Aguarde…':sg?'Criar acesso':'Entrar')+'</button>'+(!sg?'<button type="button" class="ghost" data-o="forgot">Esqueci minha senha</button>':'<p class="hint" style="text-align:center">Use o e-mail que o Du liberou para você.</p>')+'</div></form>'}
  else if(st==='done'){const p=pl.find(x=>x.id===(S.mePid||O.pid));h=top()+'<div class="ok">🎉</div><h1 style="text-align:center">Tudo certo'+(p?', '+esc(p.name):'')+'!</h1><p class="lead2" style="text-align:center">'+(S.canEdit?'Você já pode lançar placares, marcar que está disponível e convidar a turma para jogar.':'Você entrou, mas este e-mail ainda não pode lançar placares. Peça ao Du para liberar.')+'</p>'+
-   (!isStandalone()?'<div class="card" style="padding:14px"><b>Agora instale no celular</b>'+installHtml()+'</div>':'')+'<div class="stack"><button class="pri bb" data-o="close">Começar</button></div>'}
+   (!installedOrApp()?'<div class="card" style="padding:14px"><b>Agora instale no celular</b>'+installHtml()+'</div>':'')+'<div class="stack"><button class="pri bb" data-o="close">Começar</button></div>'}
  else if(st==='install'){h=top()+'<h1>Instalar no celular</h1><p class="lead2">Leva 10 segundos.</p>'+installHtml()+'<div class="stack"><button class="pri bb" data-o="close">Pronto</button></div>'}
  c.innerHTML=h;const f=c.querySelector('#obe');if(f&&!f.value)setTimeout(()=>f.focus(),50)}
 function inviteText(){return '🎾 *Squash & Tênis* – o app da nossa turma!\n\nTorneios, X1, ranking, perfil de cada um e convites para jogar.\n\n👉 Abra: '+SITE+'?convite=1\n\n📱 *iPhone:* abra no Safari → Compartilhar → Adicionar à Tela de Início\n🤖 *Android:* abra no Chrome → ⋮ → Instalar app\n\n🔑 Para lançar placares: toque em *Entrar*, escolha sua foto e crie sua senha com o seu e-mail.'}
@@ -693,6 +700,26 @@ document.getElementById('onb').addEventListener('submit',async e=>{e.preventDefa
   if(error){O.err=/confirm/i.test(error.message)?'Falta confirmar o e-mail. Veja a caixa de entrada e o spam.':'E-mail ou senha incorretos.';onbRender();return}
   try{localStorage.setItem('sqt-had-'+O.pid,'1')}catch(e){}}
  setTimeout(()=>onb('done'),500)});
+
+const nextHour=()=>{const d=new Date();d.setHours(d.getHours()+1,0,0,0);return String(d.getHours()).padStart(2,'0')+':00'};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmtDt=ms=>{const d=new Date(ms);return WD[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+function calInfo(i){const who=i.to_p?nm(i.from_p)+' × '+nm(i.to_p):nm(i.from_p)+' + turma';return {title:spName(i.sport)+': '+who,start:i.dt,end:i.dt+90*60000,loc:i.local||'',desc:(i.note?i.note+'\n':'')+'Squash & Tênis: '+SITE}}
+function gcal(i){const c=calInfo(i);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.title)+'&dates='+utc(c.start)+'/'+utc(c.end)+'&details='+encodeURIComponent(c.desc)+'&location='+encodeURIComponent(c.loc)}
+function icsDownload(i){const c=calInfo(i),e=t=>String(t).replace(/[,;\\]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Squash e Tenis//PT','BEGIN:VEVENT','UID:'+(i.id||Date.now())+'@squash-tenis','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(c.start),'DTEND:'+utc(c.end),'SUMMARY:'+e(c.title),'LOCATION:'+e(c.loc),'DESCRIPTION:'+e(c.desc),'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:'+e(c.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='jogo.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500)}
+function calBtns(i){if(!i.dt)return '';return '<a class="sec" style="display:inline-grid;place-items:center;min-height:40px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px" target="_blank" rel="noopener" href="'+gcal(i)+'">📅 Google Agenda</a><button class="sec" data-a="ics" data-id="'+esc(i.id||'')+'" style="min-height:40px;font-size:14px">📅 iPhone/Outlook</button>'}
+function upcoming(){const now=Date.now();return S.iv.filter(i=>i.dt&&i.dt>now-3*3600e3&&i.status!=='recusado').sort((a,b)=>a.dt-b.dt)}
+function agendaCard(){const U=upcoming(),me=myPid();if(!U.length)return '';let last='';
+ return '<div class="card"><h2 style="margin-top:0">📅 Próximos jogos marcados</h2>'+U.map(i=>{const d=new Date(i.dt),day=WD[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');const hd=day!==last?'<div class="mut" style="font-size:12px;font-weight:700;text-transform:uppercase;margin:10px 0 2px">'+(new Date().toDateString()===d.toDateString()?'Hoje':day)+'</div>':'';last=day;
+  const mine=me&&(i.from_p===me||i.to_p===me||i.resp===me);
+  return hd+'<div class="ev"><span style="font-size:15px;font-weight:800;min-width:46px">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span><div><b>'+esc(spName(i.sport))+': '+esc(nm(i.from_p))+(i.to_p?' × '+esc(nm(i.to_p)):' + turma')+'</b><small>'+(i.local?esc(i.local)+' · ':'')+(i.status==='aceito'?'✅ confirmado':'⏳ aguardando')+(mine?' · você está nesse':'')+'</small></div><button class="ib" data-a="calmenu" data-id="'+esc(i.id)+'" aria-label="Adicionar à agenda" style="width:38px;height:38px;min-height:38px">⏰</button></div>'}).join('')+'</div>'}
+let remindTimer=null;function remind(){const me=myPid();if(!me)return;const now=Date.now();
+ S.iv.forEach(i=>{if(!i.dt||i.status==='recusado')return;if(!(i.from_p===me||i.to_p===me||i.resp===me||(!i.to_p&&i.status==='aceito')))return;const mins=Math.round((i.dt-now)/60000),key='rem'+i.id;
+  if(mins<=60&&mins>0&&!notified.has(key)){notified.add(key);toast('⏰ '+spName(i.sport)+' às '+fmtDt(i.dt).slice(-5)+(i.local?' – '+i.local:''));if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('Jogo em '+mins+' min',{body:calInfo(i).title+(i.local?' – '+i.local:''),icon:'icon-192.png',tag:key})).catch(()=>{})}})}
+setInterval(remind,60000);
 
 function dialog(html){$('#dlgc').innerHTML=html;$('#dlg').style.display='flex'}
 function closeDlg(){$('#dlg').style.display='none'}
@@ -720,9 +747,11 @@ document.addEventListener('click',async e=>{
  else if(a==='invdel'){await save(()=>S.db.doc('invites/'+b.dataset.id).delete(),'Convite cancelado.')}
  else if(a==='notif'){try{const r=await Notification.requestPermission();toast(r==='granted'?'Notificações ativadas.':'Notificações não ativadas.')}catch(e){toast('Este navegador não suporta notificações.')}feedDlg()}
  else if(a==='inviteapp')inviteAppDlg();
+ else if(a==='calmenu'){const i=S.iv.find(x=>x.id===b.dataset.id);if(i)dialog('<h2 style="margin-top:0">Lembrete na agenda</h2><p class="mut" style="margin-top:0">'+esc(calInfo(i).title)+' · '+esc(fmtDt(i.dt))+(i.local?' · '+esc(i.local):'')+'</p><p class="mut">O lembrete toca 1 hora antes.</p><div class="row">'+calBtns(i)+'</div><div class="row" style="margin-top:10px"><button class="ghost" data-a="x">Fechar</button></div>')}
+ else if(a==='ics'){const i=S.iv.find(x=>x.id===b.dataset.id)||S.lastIv;if(i)icsDownload(i)}
  else if(a==='installg'){closeDlg();onb('install')}
  else if(a==='copyinv'){try{await navigator.clipboard.writeText(inviteText());toast('Texto copiado.')}catch(e){toast('Não deu para copiar.')}}
- else if(a==='prof'){S.pid=b.dataset.id;try{localStorage.setItem('sqt-pid',S.pid)}catch(e){}S.view='perfil';render();scrollTo(0,0)}
+ else if(a==='prof'){S.pid=b.dataset.id;S.pidTouched=true;try{localStorage.setItem('sqt-pid',S.pid)}catch(e){}S.view='perfil';render();scrollTo(0,0)}
  else if(a==='new')newDlg();
  else if(a==='out'){closeDlg();await S.sb.auth.signOut();toast('Você saiu.')}
  else if(a==='signup'||a==='forgot'){const f=document.getElementById('lf'),em=f.em.value.trim().toLowerCase(),pw=f.pw.value;if(!em){toast('Digite seu e-mail.');return}
@@ -767,10 +796,10 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   const d=today(),same=S.tours.filter(t=>t.sport===sp&&t.date===d).length,id=(sp==='squash'?'sq-':'tn-')+d+(same?'-'+(same+1):'');
   const t={sport:sp,name:SPORT[sp].n+' · '+br(d)+(same?' ('+(same+1)+')':''),date:d,players:pl,fmt:fd.get('fmt')||SPORT[sp].fmt,status:'aberto',rounds:0};
   closeDlg();await save(async()=>{await S.db.doc('tours/'+id).set(t);await addRound({...t,id})});S.view=sp;S.tid[sp]=id;S.sub='jogos';render();return}
- if(f.id==='ivf'){const fd=new FormData(f),me=myPid();if(!me)return;const iv={from_p:me,to_p:fd.get('to')||null,sport:fd.get('sp'),quando:fd.get('quando')||null,local:fd.get('local')||null,note:fd.get('note')||null,status:'aberto',at:Date.now()};
-  closeDlg();await save(()=>S.db.collection('invites').doc().set(iv),'Convite enviado.');
+ if(f.id==='ivf'){const fd=new FormData(f),me=myPid();if(!me)return;const dt=new Date(fd.get('dia')+'T'+(fd.get('hora')||'19:00')).getTime();const iv={from_p:me,to_p:fd.get('to')||null,sport:fd.get('sp'),dt,quando:fmtDt(dt),local:fd.get('local')||null,note:fd.get('note')||null,status:'aberto',at:Date.now()};
+  closeDlg();S.lastIv=iv;await save(()=>S.db.collection('invites').doc().set(iv),'Convite enviado.');
   const txt='🎾 Convite de '+nm(me)+(iv.to_p?' para '+nm(iv.to_p):' pra galera')+': '+spName(iv.sport)+(iv.quando?' – '+iv.quando:'')+(iv.local?' – '+iv.local:'')+'. '+SITE;
-  dialog('<h2 style="margin-top:0">Convite enviado</h2><p>Quer avisar no grupo do WhatsApp também?</p><div class="row"><a class="pri" style="display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none" target="_blank" rel="noopener" href="'+waLink(txt)+'">Enviar no WhatsApp</a><button class="sec" data-a="x">Agora não</button></div>');return}
+  dialog('<h2 style="margin-top:0">Convite enviado</h2><p>Quer avisar no grupo e salvar na sua agenda?</p><div class="row">'+calBtns(iv)+'</div><div class="row" style="margin-top:8px"><a class="pri" style="display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none" target="_blank" rel="noopener" href="'+waLink(txt)+'">Enviar no WhatsApp</a><button class="sec" data-a="x">Agora não</button></div>');return}
  if(f.id==='lf'){const em=f.em.value.trim().toLowerCase(),pw=f.pw.value;const {error}=await S.sb.auth.signInWithPassword({email:em,password:pw});
   if(error){toast(/confirm/i.test(error.message)?'Confirme seu e-mail primeiro (veja a caixa de entrada e o spam).':'E-mail ou senha incorretos.');return}closeDlg();toast('Pronto, você entrou.');return}
  if(f.id==='pf'){const {error}=await S.sb.auth.updateUser({password:f.pw.value});if(error){toast('Não foi possível salvar a senha.');return}closeDlg();toast('Senha atualizada.');return}
@@ -826,11 +855,15 @@ setTimeout(()=>{const sp=$('#splash');sp.classList.add('out');setTimeout(()=>sp.
  const pend={};sb.channel('mudancas').on('postgres_changes',{event:'*',schema:'public'},p=>{const t=p.table;if(!MAP[t])return;clearTimeout(pend[t]);pend[t]=setTimeout(()=>load(t),250)}).subscribe();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(MAP).forEach(load)});
 })();
+$('#rules').addEventListener('click',()=>{S.view='regras';S.edit=null;S.open=null;render();scrollTo(0,0)});
 $('#me').addEventListener('click',()=>S.user?meDlg():onb('who'));
 $('#bell').addEventListener('click',feedDlg);
-let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#inst').style.display=''});
+let instEv=null;const wasInstalled=()=>{try{return localStorage.getItem('sqt-installed')==='1'}catch(e){return false}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!isStandalone())$('#inst').style.display=''});
+window.addEventListener('appinstalled',()=>{instEv=null;$('#inst').style.display='none';try{localStorage.setItem('sqt-installed','1')}catch(e){}});
+if(isStandalone()){try{localStorage.setItem('sqt-installed','1')}catch(e){}}
 $('#inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('#inst').style.display='none'});
-{let w=false;try{w=localStorage.getItem('sqt-welcomed')==='1'}catch(e){}const q=new URLSearchParams(location.search);if(q.has('convite')||(!w&&!isStandalone()))setTimeout(()=>{if(!S.user)onb('welcome')},1900)}
+{let w=false;try{w=localStorage.getItem('sqt-welcomed')==='1'}catch(e){}const q=new URLSearchParams(location.search);if(q.has('convite')&&!S.user||(!w&&!installedOrApp()))setTimeout(()=>{if(!S.user)onb('welcome')},1900)}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
