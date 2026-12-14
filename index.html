@@ -235,6 +235,8 @@ tr.top td{background:color-mix(in srgb,var(--acc) 11%,transparent)}
 .h2s{font-size:58px;font-weight:800;line-height:1;display:flex;align-items:center;gap:12px}.h2s span{font-size:24px;opacity:.7}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;vertical-align:middle;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
+main.feedm{display:block!important;max-width:640px!important;margin:0 auto!important;padding-left:14px!important;padding-right:14px!important}
+main.feedm>*{margin-bottom:14px!important}
 .pcv{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:var(--soft)}
 .pcv canvas{width:100%;height:auto;display:block}
 .pcv button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
@@ -387,7 +389,7 @@ function render(){
  if(S.view==='regras'){app.innerHTML=RULES;if(installedOrApp()){const c=document.getElementById('instcard');if(c)c.remove()}return}
  if(!S.db){app.innerHTML='<div class="empty">'+(S.nodb?'Não foi possível carregar o app. Confira a internet e abra de novo.':'Carregando…')+'</div>';return}
  if(!(S.ready.p&&S.ready.t&&S.ready.m&&S.ready.x)){app.innerHTML='<div class="empty">'+(S.stale?'Não deu para buscar os dados ainda. Confira a conexão.':'Carregando…')+'</div>';return}
- app.innerHTML=S.view==='feed'?feedView():S.view==='h2h'?h2hView():S.view==='rank'?rankView():S.view==='perfil'?profView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
+ app.classList.toggle('feedm',S.view==='feed');app.innerHTML=S.view==='feed'?feedView():S.view==='h2h'?h2hView():S.view==='rank'?rankView():S.view==='perfil'?profView():S.view==='hist'?histView():S.view==='x1'?x1View():sportView(S.view)}
 
 function sportView(sp){
  const open=S.tours.filter(t=>t.sport===sp&&t.status!=='encerrado').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -670,7 +672,7 @@ function profView(){
  const titles=S.tours.filter(t=>t.status==='encerrado').filter(t=>{const st=stand(t,tm(t.id));return st[0]&&st[0].j&&st[0].id===me}).length;
  const big=G.filter(x=>x.w&&x.k==='t').sort((a,b)=>b.d-a.d)[0];
  let h=chips+'<div class="card hero"><div class="pfh">'+av(me,84)+'<div><h2>'+esc(P.name)+'</h2>'+(P.full?'<div class="mut">'+esc(P.full)+'</div>':'')+
-  '<div class="badges">'+(S.user&&me===S.mePid?'<span>⭐ Seu perfil</span>':'')+(pg?'<span>'+pg.p+'º no ranking geral</span>':'<span>Sem jogos ainda</span>')+(titles?'<span>🏆 '+titles+' título'+(titles>1?'s':'')+'</span>':'')+(S.seas||[]).filter(q=>q.champs&&q.champs.all===me).map(q=>'<span>👑 Campeão '+q.year+'</span>').join('')+(cur>1&&curT==='V'?'<span>🔥 '+cur+' vitórias seguidas</span>':'')+'</div></div></div></div>';
+  '<div class="badges">'+(S.user&&me===S.mePid?'<span>⭐ Seu perfil</span>':'')+(pg?'<span>'+pg.p+'º no ranking geral</span>':'<span>Sem jogos ainda</span>')+(titles?'<span>🏆 '+titles+' título'+(titles>1?'s':'')+'</span>':'')+seasonList().map(seaClosed).filter(q=>q&&q.champs&&q.champs.all===me).map(q=>'<span>👑 Campeão '+q.year+'</span>').join('')+(cur>1&&curT==='V'?'<span>🔥 '+cur+' vitórias seguidas</span>':'')+'</div></div></div></div>';
  h+='<div class="card"><div class="kpis"><div><b>'+all.j+'</b><span>jogos</span></div><div><b>'+all.v+'</b><span>vitórias</span></div><div><b>'+pct(all.v,all.j)+'%</b><span>aproveitamento</span></div><div><b>'+(all.j-all.v)+'</b><span>derrotas</span></div><div><b>'+sg(all.s)+'</b><span>saldo</span></div><div><b>'+best+'</b><span>melhor sequência</span></div></div>'+
   (curT?'<p class="note" style="text-align:center">Sequência atual: '+cur+' '+(curT==='V'?'vitória':'derrota')+(cur>1?'s':'')+'</p>':'')+'</div>';
  {let v=0;const ev=G.map((x,i)=>{if(x.w)v++;return Math.round(100*v/(i+1))});let c=0;const sal=G.map(x=>c+=x.d);
@@ -686,7 +688,7 @@ function profView(){
  const H={};G.forEach(x=>{const o=H[x.op]||(H[x.op]={v:0,d:0,s:0});x.w?o.v++:o.d++;o.s+=x.d});
  h+='<div class="card"><h2 style="margin-top:0">Contra cada um</h2><p class="mut" style="margin-top:-4px">Toque num adversário para ver o confronto direto.</p>'+(Object.keys(H).length?Object.entries(H).sort((a,b)=>(b[1].v+b[1].d)-(a[1].v+a[1].d)).map(([o,x])=>'<div class="gl" data-a="h2h" data-x="'+esc(me)+'" data-y="'+esc(o)+'" role="button" tabindex="0" style="cursor:pointer">'+av(o,34)+'<div><b>'+esc(nm(o))+'</b><div class="bar2"><i style="width:'+pct(x.v,x.v+x.d)+'%"></i></div></div><div style="text-align:right"><b>'+x.v+'-'+x.d+'</b><small>saldo '+sg(x.s)+'</small></div></div>').join(''):'<div class="empty">Sem confrontos ainda.</div>')+'</div>';
  // temporadas
- {const SY=seasonList().map(y=>{const r=rankData('all',y),i=r.findIndex(q=>q.id===me);return i<0?null:{y,p:i+1,n:r.length,v:r[i].v,d:r[i].d,ch:(S.seas||[]).some(q=>+q.year===y&&q.champs&&q.champs.all===me),cl:!!seaClosed(y)}}).filter(Boolean);
+ {const SY=seasonList().map(y=>{const r=rankData('all',y),i=r.findIndex(q=>q.id===me);return i<0?null:{y,p:i+1,n:r.length,v:r[i].v,d:r[i].d,ch:((seaClosed(y)||{}).champs||{}).all===me,cl:!!seaClosed(y)}}).filter(Boolean);
   if(SY.length)h+='<div class="card"><h2 style="margin-top:0">Temporadas</h2>'+SY.map(q=>'<div class="gl"><span class="res'+(q.ch?' v':'')+'" style="width:auto;padding:0 8px">'+q.y+'</span><div><b>'+q.p+'º de '+q.n+(q.ch?' · 👑 campeão':'')+'</b><small>'+q.v+'V '+q.d+'D · '+(q.cl?'encerrada':'em andamento')+'</small></div><span></span></div>').join('')+'</div>'}
  // x1
  const X=G.filter(x=>x.k==='x');
@@ -884,12 +886,13 @@ function confirmCard(){const L=toConfirm();if(!L.length)return '';
 const tourTs=t=>t&&t.date?new Date(t.date+'T12:00:00').getTime():0;
 function seasonOf(ts){if(!ts)ts=Date.now();let y=new Date(ts).getFullYear();for(let k=0;k<5;k++){const s=(S.seas||[]).find(x=>+x.year===y);if(s&&s.closed_at&&ts>s.closed_at)y++;else break}return y}
 const curSeason=()=>seasonOf(Date.now());
-const seaClosed=y=>(S.seas||[]).find(s=>+s.year===+y&&s.closed_at);
+function autoChamps(y){const c={};['all','squash','tenis','dup'].forEach(f=>{const r=rankData(f,y);if(r[0])c[f]=r[0].id});return c}
+const seaClosed=y=>{y=+y;const r=(S.seas||[]).find(s=>+s.year===y&&s.closed_at);if(r)return r;if(y<new Date().getFullYear())return {year:y,closed_at:new Date(y+1,0,1).getTime(),champs:autoChamps(y),auto:true};return null};
 function seasonList(){const ys=new Set([curSeason()]);allGames().forEach(g=>ys.add(seasonOf(g.at)));S.dup.forEach(x=>ys.add(seasonOf(x.at)));(S.seas||[]).forEach(s=>ys.add(+s.year));return [...ys].sort((a,b)=>b-a)}
 function pickSea(){if(S.rsea!=null)return S.rsea;const c=curSeason(),has=y=>allGames().some(g=>seasonOf(g.at)===y);if(has(c))return c;return seasonList().find(has)||c}
-function seasonCard(sea,cs){if(!S.isAdmin)return '';
- if(sea===cs&&!seaClosed(cs))return '<div class="card"><div class="row"><div class="sp"><b>Temporada '+cs+'</b><div class="mut">Fecha o ranking de '+cs+' e registra os campeões. Os próximos jogos contam para '+(cs+1)+'.</div></div><button class="sec" data-a="closesea" data-y="'+cs+'">Fechar temporada</button></div></div>';
- if(sea!=='all'&&seaClosed(sea))return '<div class="card"><div class="row"><div class="sp"><b>Temporada '+sea+' encerrada</b><div class="mut">Fechada em '+new Date(seaClosed(sea).closed_at).toLocaleDateString('pt-BR')+'.</div></div><button class="ghost" data-a="opensea" data-y="'+sea+'">Reabrir</button></div></div>';
+function seasonCard(sea,cs){const row=sea!=='all'&&(S.seas||[]).find(x=>+x.year===+sea&&x.closed_at);
+ if(row&&S.isAdmin)return '<div class="card"><div class="row"><div class="sp"><b>Temporada '+sea+' fechada manualmente</b><div class="mut">Fechada em '+new Date(row.closed_at).toLocaleDateString('pt-BR')+'.</div></div><button class="ghost" data-a="opensea" data-y="'+sea+'">Reabrir</button></div></div>';
+ if(sea===cs)return '<p class="note" style="text-align:center">A temporada '+cs+' vai até 31/12/'+cs+'. Na virada do ano o campeão fica registrado e o ranking de '+(cs+1)+' começa do zero.</p>';
  return ''}
 async function closeSeason(y){const champs={};['all','squash','tenis','dup'].forEach(f=>{const r=rankData(f,y);if(r[0])champs[f]=r[0].id});
  await save(async()=>{const r=await S.sb.from('seasons').upsert({year:y,closed_at:Date.now(),champs});if(r.error)throw r.error;await S.load('seasons')},'Temporada '+y+' encerrada.');S.rsea=y;render()}
