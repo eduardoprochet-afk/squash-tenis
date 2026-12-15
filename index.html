@@ -649,7 +649,7 @@ function rankView(){
 
 function meDlg(){
  if(S.user){dialog('<h2 style="margin-top:0">Sua conta</h2><p>'+esc(S.user.email)+'</p><p class="mut">'+(S.canEdit?'Você pode lançar e editar placares.'+(S.isAdmin?' Você é o administrador.':''):'Falta criar seu perfil.')+'</p>'+
- (S.isAdmin?claimsHtml():'')+(S.isAdmin?'<div style="background:var(--soft);border-radius:16px;padding:12px;margin:10px 0"><b>Resultados lançados pelos jogadores</b><div class="sub" style="margin:8px 0 0"><button data-a="cfgconf" data-v="off" aria-pressed="'+(S.cfg.confirm!=='on')+'">Valem na hora</button><button data-a="cfgconf" data-v="on" aria-pressed="'+(S.cfg.confirm==='on')+'">Só depois de confirmados</button></div><p class="note">O que você lança como admin vale na hora. O adversário pode confirmar ou contestar; contestado não conta até você resolver.</p></div>':'')+
+ (S.isAdmin?claimsHtml():'')+(S.isAdmin&&CONF_ON?'<div style="background:var(--soft);border-radius:16px;padding:12px;margin:10px 0"><b>Resultados lançados pelos jogadores</b><div class="sub" style="margin:8px 0 0"><button data-a="cfgconf" data-v="off" aria-pressed="'+(S.cfg.confirm!=='on')+'">Valem na hora</button><button data-a="cfgconf" data-v="on" aria-pressed="'+(S.cfg.confirm==='on')+'">Só depois de confirmados</button></div><p class="note">O que você lança como admin vale na hora. O adversário pode confirmar ou contestar; contestado não conta até você resolver.</p></div>':'')+
  '<div class="row" style="margin-bottom:8px"><button class="sec" data-a="pushon">🔔 '+(pushOn()?'Avisos ligados neste aparelho':'Ligar avisos no celular')+'</button></div><p class="mut" style="display:none"><div class="row"><button class="pri" data-a="inviteapp">Convidar a turma</button><button class="sec" data-a="installg">Como instalar</button></div><div class="row" style="margin-top:8px"><button class="ghost" data-a="out">Sair</button><span class="sp"></span><button class="sec" data-a="x">Fechar</button></div>');return}
  dialog('<h2 style="margin-top:0">Entrar</h2><p class="mut" style="margin-top:0">Para lançar placares. Na primeira vez, toque em <b>Criar acesso</b>, confirme pelo e-mail e depois entre aqui.</p><form id="lf"><input type="email" name="em" required autocomplete="username" placeholder="seu@email.com" style="width:100%"><input type="password" name="pw" required minlength="6" autocomplete="current-password" placeholder="Senha (mín. 6)" style="width:100%;margin-top:8px"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Entrar</button><button class="sec" type="button" data-a="signup">Criar acesso</button><span class="sp"></span><button class="ghost" type="button" data-a="forgot">Esqueci a senha</button></div></form>')}
 function newPwDlg(){dialog('<h2 style="margin-top:0">Nova senha</h2><form id="pf"><input type="password" name="pw" required minlength="6" autocomplete="new-password" placeholder="Nova senha (mín. 6)" style="width:100%"><div class="row" style="margin-top:12px"><button class="pri" type="submit">Salvar senha</button></div></form>')}
@@ -849,6 +849,7 @@ const FN_URL='https://jitjquyqvrisuliskpil.supabase.co/functions/v1/push';
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)}));
 const MF=['sa','sb','at','by','conf','conf_by','conf_at'];
 const pickF=(o,F)=>Object.fromEntries(F.map(k=>[k,o[k]??null]));
+const CONF_ON=false;
 const isOk=r=>r.conf==='ok'||(r.conf==null&&!r.by);
 function okRes(r){if(r.conf==='contest')return false;if(S.cfg.confirm==='on')return isOk(r);return true}
 function derive(){S.cfg=Object.fromEntries((S.cfgRows||[]).map(r=>[r.k,r.v]));S.mAll=S.mRaw||[];
@@ -858,7 +859,7 @@ const toastA=(t,lab,act)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</sp
 
 /* ---- lançamentos, log e desfazer ---- */
 async function logIt(tbl,rid,before,after,descr){try{await S.sb.from('log').insert({tbl,rid:String(rid),before,after,descr,by:myPid(),at:Date.now()});S.load('log')}catch(e){}}
-function stampNow(){const me=myPid(),now=Date.now();return {by:me||null,conf:S.isAdmin?'ok':null,conf_by:S.isAdmin?me:null,conf_at:S.isAdmin?now:null}}
+function stampNow(){const me=myPid(),now=Date.now(),ok=S.isAdmin||!CONF_ON;return {by:me||null,conf:ok?'ok':null,conf_by:ok?me:null,conf_at:ok?now:null}}
 async function launchMatch(m,a,b){const raw=S.mAll.find(x=>x.id===m.id)||m,before=pickF(raw,MF),after={sa:a,sb:b,at:Date.now(),...stampNow()};
  const ok=await save(()=>S.db.doc('matches/'+m.id).update(after));
  if(ok){await logIt('matches',m.id,before,after,'Jogo '+m.n+': '+nm(m.a)+' '+a+' × '+b+' '+nm(m.b));toastA('Jogo '+m.n+': '+nm(a>b?m.a:m.b)+' venceu '+Math.max(a,b)+'-'+Math.min(a,b),'Desfazer','undo')}return ok}
@@ -883,11 +884,11 @@ function undoCard(){const l=lastLog();if(!l)return '';return '<div class="card">
 /* ---- confirmação ---- */
 const partsOf=r=>[r.a,r.b,r.a2,r.b2].filter(Boolean);
 function canConf(r){const me=myPid();return S.canEdit&&!isOk(r)&&(S.isAdmin||(!!me&&partsOf(r).includes(me)&&me!==r.by))}
-function confTag(r,tbl){if(isOk(r))return '';if(tbl==='matches'&&r.sa==null&&r.psa==null)return '';
+function confTag(r,tbl){if(!CONF_ON||isOk(r))return '';if(tbl==='matches'&&r.sa==null&&r.psa==null)return '';
  let h='<div class="cf'+(r.conf==='contest'?' bad':'')+'">'+(r.conf==='contest'?'⚠️ Contestado'+(r.conf_by?' por '+esc(nm(r.conf_by)):'')+' · não conta até resolver':'⏳ Aguardando confirmação'+(r.by?' · lançado por '+esc(nm(r.by)):'')+(S.cfg.confirm==='on'?' · ainda não conta':''))+'</div>';
  if(canConf(r))h+='<div class="row" style="margin-top:6px"><button class="pri sm" data-a="conf" data-t="'+tbl+'" data-id="'+esc(r.id)+'">✅ Confirmar</button>'+(r.conf!=='contest'?'<button class="sec sm" data-a="contest" data-t="'+tbl+'" data-id="'+esc(r.id)+'">⚠️ Contestar</button>':'')+'</div>';
  return h}
-function toConfirm(){const L=[];S.mAll.forEach(m=>{if(m.sa!=null&&canConf(m)){const t=tour(m.t);L.push({r:m,t:'matches',d:nm(m.a)+' '+m.sa+' × '+m.sb+' '+nm(m.b),s:(t?t.name:'')+' · jogo '+m.n})}});
+function toConfirm(){const L=[];if(!CONF_ON)return L;S.mAll.forEach(m=>{if(m.sa!=null&&canConf(m)){const t=tour(m.t);L.push({r:m,t:'matches',d:nm(m.a)+' '+m.sa+' × '+m.sb+' '+nm(m.b),s:(t?t.name:'')+' · jogo '+m.n})}});
  S.xAll.forEach(x=>{if(canConf(x))L.push({r:x,t:'x1',d:teamN(x,0)+' '+x.wa+' × '+x.wb+' '+teamN(x,1),s:(x.a2?'Duplas':'X1')+' · '+x.sets.map(s=>s[0]+'-'+s[1]).join(', ')})});
  return L.sort((a,b)=>(b.r.at||0)-(a.r.at||0))}
 function confirmCard(){const L=toConfirm();if(!L.length)return '';
