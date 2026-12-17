@@ -259,7 +259,7 @@ main.feedm>*{margin-bottom:14px!important}
 .vh{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .btnl{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .btnl.pri{background:var(--acc);color:#fff}
-.pcv .btnl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pcv .btnl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.pcv .btnl.has{left:auto;top:12px;right:12px;transform:none;min-height:36px;padding:0 14px;font-size:14px}
 .tbrow input{max-width:80px}.tbrow .mut{font-size:13px}
 .tbs{display:block;font-size:11px;color:var(--mut);font-weight:600;text-align:center}
 .gl[data-a]:hover{background:color-mix(in srgb,var(--acc) 6%,transparent);border-radius:12px}
@@ -1084,8 +1084,16 @@ function postDlg(ref){const me=myPid();if(!S.canEdit||!me){toast('Entre com seu 
   '<input type="text" id="pcap" maxlength="280" placeholder="Legenda (opcional)" style="width:100%;margin-top:10px">'+
   '<div class="row" style="margin-top:12px"><button class="pri" data-a="ppub" id="ppub">Publicar</button><button class="sec" data-a="pdl">Baixar imagem</button></div>');
  pDraw()}
-function pDraw(){const cv=$('#pcanvas');if(!cv||!S.post)return;const pb=$('#ppub');if(pb&&!pb.disabled)pb.textContent=S.post.editId?'Salvar foto no post':(S.post.img?'Publicar':'Publicar sem foto');S.post.ref=($('#pgame')||{}).value||'';const c=compose({img:S.post.img,style:S.post.style,game:scoreOf(S.post.ref)});cv.getContext('2d').drawImage(c,0,0);const b=$('#pbtn');if(b)b.textContent=S.post.img?'Trocar foto':'📸 Tirar ou escolher foto'}
-function readImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+function pDraw(){const cv=$('#pcanvas');if(!cv||!S.post)return;const pb=$('#ppub');if(pb&&!pb.disabled)pb.textContent=S.post.editId?'Salvar foto no post':(S.post.img?'Publicar':'Publicar sem foto');S.post.ref=($('#pgame')||{}).value||'';const c=compose({img:S.post.img,style:S.post.style,game:scoreOf(S.post.ref)});cv.getContext('2d').drawImage(c,0,0);const b=$('#pbtn');if(b){b.textContent=S.post.img?'📸 Trocar':'📸 Tirar ou escolher foto';b.classList.toggle('has',!!S.post.img)}}
+function imgFromBlob(b){return new Promise((res,rej)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=u})}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function readImg(file){
+ if(!file||!file.size)throw new Error('vazio');
+ const heic=/hei[cf]/i.test(file.type||'')||/\.(heic|heif)$/i.test(file.name||'');
+ if(!heic){try{return await imgFromBlob(file)}catch(e){}try{if(window.createImageBitmap)return await createImageBitmap(file)}catch(e){}}
+ try{if(!window.heic2any)await loadScript('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');let out=await window.heic2any({blob:file,toType:'image/jpeg',quality:.9});if(Array.isArray(out))out=out[0];return await imgFromBlob(out)}catch(e){}
+ try{if(window.createImageBitmap)return await createImageBitmap(file)}catch(e){}
+ return await imgFromBlob(file)}
 async function publishPost(){const P=S.post,me=myPid();if(!P||!me)return;if(!P.img&&!P.ref){toast('Escolha uma foto ou um placar.');return}
  const btn=$('#ppub');if(btn){btn.disabled=true;btn.textContent='Publicando…'}
  const c=compose({img:P.img,style:P.style,game:scoreOf(P.ref)}),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)),path=me+'/'+uid()+'.jpg';
@@ -1125,7 +1133,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='pdel'){const p=S.posts.find(x=>x.id===b.dataset.id);if(p)dialog('<h2 style="margin-top:0">Apagar post?</h2><p class="mut">A foto sai do feed de todo mundo.</p><div class="row"><button class="pri" data-a="pdel2" data-id="'+esc(p.id)+'">Apagar</button><button class="sec" data-a="x">Cancelar</button></div>')}
  else if(a==='pdel2'){const p=S.posts.find(x=>x.id===b.dataset.id);closeDlg();if(!p)return;await save(async()=>{const r=await S.sb.from('posts').delete().eq('id',p.id);if(r.error)throw r.error;if(p.path)await S.sb.storage.from('feed').remove([p.path]);await S.load('posts')},'Post apagado.')}
 });
-document.addEventListener('change',async e=>{if(e.target.id==='pfile'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!S.post)return;try{S.post.img=await readImg(f);pDraw()}catch(err){toast('Não deu para abrir essa foto.')}}
+document.addEventListener('change',async e=>{if(e.target.id==='pfile'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!S.post)return;toast('Abrindo foto…');try{S.post.img=await readImg(f);$('#toast').style.display='none';pDraw()}catch(err){toast(err&&err.message==='vazio'?'A foto veio vazia. Se ela está só na nuvem (Google Fotos), baixe no celular e tente de novo.':'Não deu para abrir essa foto ('+((f.type||'sem tipo')+', '+Math.round(f.size/1024)+' KB')+'). Tente outra ou tire na hora.')}}
  else if(e.target.id==='pgame')pDraw()});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!f.classList.contains('fcf'))return;e.preventDefault();e.stopImmediatePropagation();const t=f.c.value.trim(),me=myPid();if(!t||!me)return;
  f.c.value='';const ok=await save(async()=>{const r=await S.sb.from('comments').insert({id:uid(),post:f.dataset.id,by:me,text:t,at:Date.now()});if(r.error)throw r.error;await S.load('comments')});if(ok){FEEDC.k=f.dataset.id;render()}},true);
